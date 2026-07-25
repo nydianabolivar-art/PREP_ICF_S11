@@ -1,0 +1,1595 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ruta de preparación Saber 11 · Matemáticas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Sarabun:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --tinta:#12131A; --papel:#F5F2EC; --papel-lin:#EAE5DA;
+  --morado:#72207E; --naranja:#F26B21; --verde:#0E8A5F; --rojo:#C42B1C;
+  --gris:#6C6B75; --linea:#D8D2C6;
+  --disp:'Barlow Condensed', Impact, sans-serif;
+  --body:'Sarabun', system-ui, sans-serif;
+  --mono:'IBM Plex Mono', ui-monospace, monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--body);color:var(--tinta);background:var(--papel);line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px 80px}
+
+.portada{background:var(--tinta);color:var(--papel);position:relative;overflow:hidden;border-bottom:6px solid var(--naranja)}
+.portada::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 34px);pointer-events:none}
+.portada-in{max-width:1000px;margin:0 auto;padding:44px 20px 38px;position:relative;z-index:2}
+.codigo{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--naranja);text-transform:uppercase}
+.titulo{font-family:var(--disp);font-weight:700;text-transform:uppercase;font-size:clamp(40px,8vw,78px);line-height:.9;margin:14px 0 6px}
+.titulo em{font-style:normal;color:var(--naranja)}
+.subtitulo{font-family:var(--disp);font-size:clamp(17px,3vw,24px);letter-spacing:.06em;text-transform:uppercase;color:#BDB8C9}
+
+/* escalera de niveles: el elemento que organiza la ruta */
+.escalera{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:30px;border:1px solid rgba(255,255,255,.22)}
+.peldano{padding:14px 16px;border-right:1px solid rgba(255,255,255,.22);position:relative}
+.peldano:last-child{border-right:0}
+.peldano b{display:block;font-family:var(--disp);font-size:24px;text-transform:uppercase;letter-spacing:.04em;color:#fff;line-height:1}
+.peldano span{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#9C97AB;display:block;margin-top:5px}
+.peldano i{display:block;height:4px;margin-top:10px;background:rgba(255,255,255,.2)}
+.peldano .estado{position:absolute;top:14px;right:16px;font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--naranja)}
+.peldano.bloqueado{opacity:.45}
+.peldano.bloqueado .estado{color:#9C97AB}
+
+.aviso{margin-top:14px;padding:12px 16px;background:#FBEDEB;border-left:4px solid var(--rojo);font-size:13.5px;display:none;width:100%}
+.aviso.ver{display:block}
+.desbloqueo{margin-top:14px;padding:14px 16px;background:#EAF7F1;border-left:4px solid var(--verde);font-size:14px;display:none}
+.desbloqueo.ver{display:block}
+.desbloqueo .btn-p{margin-top:10px;border-color:var(--verde);background:var(--verde)}
+.desbloqueo .btn-p:hover{color:var(--verde)}
+.autoria{margin-top:26px;font-size:12.5px;color:#9C97AB;border-top:1px solid rgba(255,255,255,.15);padding-top:14px}
+
+.barra{position:sticky;top:0;z-index:50;background:var(--tinta);color:#fff;display:flex;align-items:center;gap:14px;padding:9px 20px;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.12)}
+.barra .marca{font-family:var(--disp);text-transform:uppercase;letter-spacing:.08em;font-size:15px;color:var(--naranja)}
+.progreso{flex:1;min-width:120px;height:6px;background:rgba(255,255,255,.16);position:relative}
+.progreso i{position:absolute;inset:0 auto 0 0;width:0;background:var(--naranja);transition:width .35s}
+.contadores{font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;display:flex;gap:14px}
+.contadores b{color:var(--naranja)}
+.btn{font-family:var(--disp);text-transform:uppercase;letter-spacing:.07em;font-size:14px;padding:7px 15px;border:1px solid currentColor;background:transparent;color:#fff;cursor:pointer;transition:.2s}
+.btn:hover{background:#fff;color:var(--tinta)}
+.btn-solid{background:var(--naranja);border-color:var(--naranja);color:#fff}
+.btn-solid:hover{background:#fff;color:var(--naranja)}
+
+.instrucciones{background:var(--papel-lin);border-left:5px solid var(--morado);padding:22px 24px;margin:34px 0 10px}
+.instrucciones h2{font-family:var(--disp);text-transform:uppercase;font-size:24px;letter-spacing:.04em;color:var(--morado)}
+.instrucciones ul{margin:12px 0 0 18px;font-size:14.5px}
+.instrucciones li{margin-bottom:6px}
+.leyenda{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.tag{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border:1px solid var(--linea);background:#fff}
+.tag.I{border-left:4px solid var(--morado)}
+.tag.F{border-left:4px solid var(--naranja)}
+.tag.A{border-left:4px solid var(--verde)}
+
+.panel{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px;padding-top:16px;border-top:1px dashed var(--linea)}
+.panel label{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gris)}
+.panel select,.panel input{font-family:var(--body);font-size:14px;padding:6px 10px;border:1px solid var(--tinta);background:#fff}
+.panel input{width:190px}
+.btn-p{font-family:var(--disp);text-transform:uppercase;letter-spacing:.07em;font-size:15px;padding:9px 22px;border:1px solid var(--morado);background:var(--morado);color:#fff;cursor:pointer}
+.btn-p:hover{background:#fff;color:var(--morado)}
+.lema{font-size:13.5px;color:var(--gris);width:100%;margin-top:-2px}
+
+.item{background:#fff;border:1px solid var(--linea);margin-top:26px;display:grid;grid-template-columns:64px 1fr}
+.riel{background:var(--papel-lin);border-right:1px solid var(--linea);padding:16px 0;text-align:center}
+.riel .num{font-family:var(--disp);font-size:34px;line-height:.9}
+.riel .cinta{writing-mode:vertical-rl;transform:rotate(180deg);margin:12px auto 0;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gris)}
+.item[data-c="I"] .riel{border-left:5px solid var(--morado)}
+.item[data-c="F"] .riel{border-left:5px solid var(--naranja)}
+.item[data-c="A"] .riel{border-left:5px solid var(--verde)}
+.cuerpo{padding:20px 24px 24px;min-width:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.tema{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gris)}
+.nivel{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;border:1px solid var(--tinta)}
+.nivel.n1,.nivel.n2{background:#fff}
+.nivel.n3{background:var(--papel-lin)}
+.nivel.n4{background:var(--tinta);color:#fff}
+.codit{font-family:var(--mono);font-size:9.5px;color:var(--gris);margin-left:auto}
+.enunciado{font-size:15.5px}
+.enunciado p{margin-bottom:9px}
+.fig{margin:16px 0;padding:14px;background:var(--papel);border:1px solid var(--linea);overflow-x:auto;text-align:center}
+.fig svg{max-width:100%;height:auto}
+.pie{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--gris);margin-top:8px}
+.frac{display:inline-block;vertical-align:middle;text-align:center;font-size:13px;line-height:1.1}
+.frac span{display:block;padding:0 4px}
+.frac span:first-child{border-bottom:1.4px solid currentColor}
+
+table{border-collapse:collapse;margin:0 auto;font-size:13.5px;background:#fff}
+th,td{border:1px solid var(--tinta);padding:5px 12px;text-align:center}
+th{background:var(--papel-lin);font-weight:600}
+.tabla-l td:first-child{text-align:left}
+
+.opciones{margin-top:18px;display:flex;flex-direction:column;gap:8px}
+.op{display:grid;grid-template-columns:34px 1fr;align-items:flex-start;gap:12px;border:1px solid var(--linea);background:#fff;padding:10px 14px;cursor:pointer;text-align:left;font-family:var(--body);font-size:14.5px;color:var(--tinta);transition:.15s;width:100%}
+.op:hover:not(.bloq){border-color:var(--morado);background:#FAF6FB}
+.op .burbuja{width:28px;height:28px;border-radius:50%;border:2px solid var(--tinta);display:grid;place-items:center;font-family:var(--disp);font-size:16px;line-height:1;transition:.15s}
+.op.sel .burbuja{background:var(--tinta);color:#fff}
+.op.sel{border-color:var(--tinta)}
+.op.ok{border-color:var(--verde);background:#EAF7F1}
+.op.ok .burbuja{background:var(--verde);border-color:var(--verde);color:#fff}
+.op.mal{border-color:var(--rojo);background:#FBEDEB}
+.op.mal .burbuja{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.op.bloq{cursor:default}
+
+.acciones{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+.btn-v{font-family:var(--disp);text-transform:uppercase;letter-spacing:.07em;font-size:14px;padding:8px 20px;border:1px solid var(--morado);background:var(--morado);color:#fff;cursor:pointer}
+.btn-v:hover{background:#fff;color:var(--morado)}
+.btn-v:disabled{opacity:.35;cursor:default;background:var(--gris);border-color:var(--gris)}
+
+.exp{margin-top:14px;border-left:4px solid var(--verde);background:var(--papel);padding:14px 16px;display:none;font-size:14.5px}
+.exp.ver{display:block;animation:sube .3s ease}
+.exp h4{font-family:var(--disp);text-transform:uppercase;letter-spacing:.05em;font-size:17px;color:var(--verde);margin-bottom:6px}
+.exp .clave{font-family:var(--mono);font-size:11.5px;background:var(--tinta);color:#fff;padding:2px 8px;display:inline-block;margin-bottom:8px}
+.exp .trampa{margin-top:10px;padding-top:10px;border-top:1px dashed var(--linea);font-size:13.5px;color:var(--gris)}
+.exp .trampa b{color:var(--rojo)}
+@keyframes sube{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.resultados{display:none;margin-top:40px;background:var(--tinta);color:var(--papel);padding:34px 30px;border-top:6px solid var(--naranja)}
+.resultados.ver{display:block}
+.resultados h2{font-family:var(--disp);text-transform:uppercase;font-size:34px;letter-spacing:.03em}
+.puntaje{font-family:var(--disp);font-size:76px;line-height:1;color:var(--naranja)}
+.rej{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:24px}
+.card{border:1px solid rgba(255,255,255,.2);padding:16px}
+.card h3{font-family:var(--disp);text-transform:uppercase;font-size:18px;letter-spacing:.04em;margin-bottom:8px}
+.medidor{height:8px;background:rgba(255,255,255,.15);margin:8px 0}
+.medidor i{display:block;height:100%;background:var(--naranja)}
+.card small{font-family:var(--mono);font-size:11px;color:#9C97AB}
+.dictamen{margin-top:24px;padding-top:18px;border-top:1px solid rgba(255,255,255,.2);font-size:14.5px}
+.claves{font-family:var(--mono);font-size:11.5px;color:#9C97AB;margin-top:14px}
+
+footer{margin-top:46px;padding-top:18px;border-top:2px solid var(--tinta);font-size:12.5px;color:var(--gris)}
+
+@media(max-width:640px){
+  .item{grid-template-columns:1fr}
+  .riel{display:flex;align-items:center;gap:12px;padding:10px 14px;border-right:0;border-bottom:1px solid var(--linea)}
+  .riel .cinta{writing-mode:horizontal-tb;transform:none;margin:0}
+  .cuerpo{padding:16px}
+  .escalera{grid-template-columns:1fr}
+  .peldano{border-right:0;border-bottom:1px solid rgba(255,255,255,.22)}
+}
+@media print{.barra,.acciones,.btn,.panel{display:none}.exp{display:block!important}.item{break-inside:avoid}body{background:#fff}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<header class="portada">
+  <div class="portada-in">
+    <div class="codigo">Departamento de Ciencias Básicas · Banco de ítems originales · Versión dinámica</div>
+    <h1 class="titulo">Ruta de<br><em>preparación</em></h1>
+    <div class="subtitulo">Saber 11 · Matemáticas · Tres niveles progresivos</div>
+    <div class="escalera" id="escalera">
+      <div class="peldano" id="peld-basico"><span class="estado">Disponible</span><b>Básico</b><span>30 ítems · 20 por intento · un paso</span><i></i></div>
+      <div class="peldano bloqueado" id="peld-intermedio"><span class="estado">🔒 Bloqueado</span><b>Intermedio</b><span>30 ítems · 20 por intento · dos pasos</span><i></i></div>
+      <div class="peldano bloqueado" id="peld-avanzado"><span class="estado">🔒 Bloqueado</span><b>Avanzado</b><span>46 ítems · 25 por intento · argumentación</span><i></i></div>
+    </div>
+    <div class="autoria" style="border-top:0;padding-top:0;margin-top:14px">Un nivel se desbloquea al alcanzar el 80&nbsp;% de aciertos en el nivel anterior.</div>
+    <div class="autoria">
+      Departamento de Ciencias Básicas · Fundación Universitaria UCompensar<br>
+      Ítems de autoría propia, construidos sobre la estructura y las evidencias del marco de referencia de la prueba. No reproduce preguntas oficiales.
+    </div>
+  </div>
+</header>
+
+<nav class="barra">
+  <span class="marca">Nivel <span id="nNivel">Básico</span> · Intento <span id="nIntento">1</span></span>
+  <div class="progreso"><i id="barra"></i></div>
+  <div class="contadores">
+    <span>RESUELTAS <b id="cResueltas">0</b>/<span id="cTotal">20</span></span>
+    <span>ACIERTOS <b id="cAciertos">0</b></span>
+    <span id="reloj">35:00</span>
+  </div>
+  <button class="btn" id="btnReloj">Iniciar tiempo</button>
+  <button class="btn btn-solid" id="btnCerrar">Ver resultados</button>
+</nav>
+
+<div class="wrap">
+
+  <section class="instrucciones">
+    <h2>Cómo funciona la ruta</h2>
+    <ul>
+      <li>Tres niveles progresivos. Avance al siguiente cuando supere el 80 % en el actual: el informe se lo indica al terminar.</li>
+      <li>Cada intento toma los ítems <b>al azar</b> del banco del nivel, conservando la proporción por competencia.</li>
+      <li>El orden de las preguntas y el de las cuatro opciones <b>cambian en cada intento</b>. La respuesta correcta no queda fija en ninguna letra.</li>
+      <li>Las cuatro opciones tienen estructura y extensión comparables, y cada distractor es el resultado de un error identificable: no se puede acertar por descarte.</li>
+      <li>Al terminar puede descargar sus respuestas en CSV, insumo para el análisis de calidad de los ítems.</li>
+    </ul>
+    <div class="leyenda">
+      <span class="tag I">Interpretación y representación</span>
+      <span class="tag F">Formulación y ejecución</span>
+      <span class="tag A">Argumentación</span>
+    </div>
+    <div class="panel">
+      <label for="selNivel">Nivel</label>
+      <select id="selNivel">
+        <option value="basico">Básico</option>
+        <option value="intermedio" id="optIntermedio" disabled>🔒 Intermedio — supere Básico con 80 %</option>
+        <option value="avanzado" id="optAvanzado" disabled>🔒 Avanzado — supere Intermedio con 80 %</option>
+      </select>
+      <label for="idEstudiante">Identificación</label>
+      <input id="idEstudiante" type="text" placeholder="Nombre o código">
+      <button class="btn-p" id="btnNuevo">Generar nuevo simulacro</button>
+      <div class="lema" id="lemaNivel"></div>
+      <div class="aviso" id="avisoBloqueo"></div>
+    </div>
+  </section>
+
+  <main id="items"></main>
+
+  <section class="resultados" id="resultados">
+    <h2>Informe de desempeño</h2>
+    <div class="puntaje"><span id="rPunt">0</span><span style="font-size:26px;color:#9C97AB">/<span id="rTot">20</span></span></div>
+    <div class="rej" id="rComp"></div>
+    <div class="dictamen" id="rTexto"></div>
+    <div class="desbloqueo" id="cajaDesbloqueo"></div>
+    <div class="claves" id="rClaves"></div>
+  </section>
+
+  <footer>
+    Fundación Universitaria UCompensar · Departamento de Ciencias Básicas.<br>
+    Material de entrenamiento con ítems de autoría propia. Las preguntas oficiales del Icfes no se reproducen ni parcial ni totalmente.
+  </footer>
+</div>
+
+<script>
+/* ============ AUXILIARES DE DIBUJO ============ */
+const SVG=(vb,inner)=>'<svg viewBox="'+vb+'" xmlns="http://www.w3.org/2000/svg" font-family="Sarabun, sans-serif">'+inner+'</svg>';
+const FR=(a,b)=>'<span class="frac"><span>'+a+'</span><span>'+b+'</span></span>';
+const TXT=(x,y,v)=>'<text x="'+x+'" y="'+y+'" font-size="15" font-weight="600" text-anchor="middle">'+v+'</text>';
+
+/* Diagrama de Venn de tres conjuntos */
+function venn3(a,b,c,ab,ac,bc,abc,LA,LB,LC){
+  return SVG('0 0 420 300',
+    '<circle cx="160" cy="120" r="85" fill="none" stroke="#12131A" stroke-width="1.6"/>'+
+    '<circle cx="260" cy="120" r="85" fill="none" stroke="#12131A" stroke-width="1.6"/>'+
+    '<circle cx="210" cy="195" r="85" fill="none" stroke="#12131A" stroke-width="1.6"/>'+
+    TXT(115,110,a)+TXT(305,110,b)+TXT(210,250,c)+TXT(210,110,ab)+TXT(160,180,ac)+TXT(260,180,bc)+TXT(210,155,abc)+
+    '<text x="92" y="32" font-size="13" font-weight="600" text-anchor="middle">'+LA+'</text>'+
+    '<text x="330" y="32" font-size="13" font-weight="600" text-anchor="middle">'+LB+'</text>'+
+    '<text x="210" y="293" font-size="13" font-weight="600" text-anchor="middle">'+LC+'</text>'+
+    '<line x1="100" y1="38" x2="120" y2="60" stroke="#12131A"/>'+
+    '<line x1="322" y1="38" x2="302" y2="60" stroke="#12131A"/>');
+}
+
+/* Sector circular para gráficas de torta */
+function sector(cx,cy,r,ini,fin,fill){
+  const p=a=>[cx+r*Math.sin(a*Math.PI/180),cy-r*Math.cos(a*Math.PI/180)];
+  const [x1,y1]=p(ini),[x2,y2]=p(fin);
+  return '<path d="M'+cx+','+cy+' L'+x1.toFixed(1)+','+y1.toFixed(1)+' A'+r+','+r+' 0 '+((fin-ini)>180?1:0)+',1 '+x2.toFixed(1)+','+y2.toFixed(1)+' Z" fill="'+fill+'" stroke="#12131A" stroke-width="1.3"/>';
+}
+/* ============ BANCO BÁSICO · niveles de desempeño 1 y 2 ============
+   Un paso de procedimiento. Distractores originados en errores de cálculo
+   o de lectura de la representación. Opciones de estructura paralela. */
+const BANCO_BASICO=[
+
+{id:"B-I01",c:"I",nv:1,tema:"Lectura de tabla · comparación",
+ e:"<p>La tabla registra las ventas de una papelería durante cuatro meses.</p>",
+ f:'<table><tr><th>Mes</th><th>Ventas</th></tr><tr><td>Enero</td><td>$4.200.000</td></tr><tr><td>Febrero</td><td>$3.850.000</td></tr><tr><td>Marzo</td><td>$5.100.000</td></tr><tr><td>Abril</td><td>$4.700.000</td></tr></table>',
+ pie:"Tabla. Ventas mensuales",
+ q:"<p>¿En cuál mes la papelería registró la mayor venta?</p>",
+ o:["En enero","En febrero","En marzo","En abril"],k:2,
+ x:"Todas las cifras tienen siete dígitos, así que basta comparar la primera: 5.100.000 es la mayor de las cuatro, y corresponde a <b>marzo</b>.",
+ tr:"Abril es el distractor más elegido porque 4.700.000 tiene la segunda cifra más alta; quien compara desde el segundo dígito sin mirar el primero cae ahí. Febrero corresponde a la venta menor."},
+
+{id:"B-I02",c:"I",nv:2,tema:"Gráfica de barras · diferencia",
+ e:"<p>La gráfica muestra el número de asistentes a cuatro talleres culturales.</p>",
+ f:SVG('0 0 440 280',
+   '<line x1="60" y1="30" x2="60" y2="220" stroke="#12131A" stroke-width="1.5"/><line x1="60" y1="220" x2="400" y2="220" stroke="#12131A" stroke-width="1.5"/>'+
+   [0,15,30,45,60].map(v=>'<line x1="54" y1="'+(220-v*3)+'" x2="60" y2="'+(220-v*3)+'" stroke="#12131A"/><text x="48" y="'+(224-v*3)+'" font-size="11" text-anchor="end">'+v+'</text>').join('')+
+   '<rect x="85" y="85" width="52" height="135" fill="#72207E"/><rect x="165" y="40" width="52" height="180" fill="#72207E"/><rect x="245" y="130" width="52" height="90" fill="#72207E"/><rect x="325" y="70" width="52" height="150" fill="#72207E"/>'+
+   '<text x="111" y="238" font-size="12" text-anchor="middle">Danza</text><text x="191" y="238" font-size="12" text-anchor="middle">Música</text>'+
+   '<text x="271" y="238" font-size="12" text-anchor="middle">Teatro</text><text x="351" y="238" font-size="12" text-anchor="middle">Pintura</text>'+
+   '<text x="30" y="22" font-size="11" font-weight="600">Asistentes</text>'),
+ pie:"Gráfica. Asistentes por taller",
+ q:"<p>¿Cuántos asistentes más tuvo el taller de música que el de teatro?</p>",
+ o:["20 asistentes","25 asistentes","30 asistentes","90 asistentes"],k:2,
+ x:"Música registró 60 asistentes y teatro 30. La diferencia es 60 − 30 = <b>30 asistentes</b>.",
+ tr:"El valor 90 suma las dos barras en lugar de restarlas: es el error de confundir «cuántos más» con «cuántos en total». Los valores 20 y 25 provienen de leer las barras sin apoyarse en la escala del eje."},
+
+{id:"B-I03",c:"I",nv:2,tema:"Gráfica circular · porcentaje de un total",
+ e:"<p>El gráfico muestra cómo distribuye una familia su presupuesto mensual de $2.000.000.</p>",
+ f:'<table><tr><th>Rubro</th><th>Porcentaje</th></tr><tr><td>Alimentación</td><td>45 %</td></tr><tr><td>Vivienda</td><td>25 %</td></tr><tr><td>Transporte</td><td>20 %</td></tr><tr><td>Otros gastos</td><td>10 %</td></tr></table>',
+ pie:"Tabla. Distribución del presupuesto",
+ q:"<p>¿Cuánto dinero destina la familia al rubro de vivienda?</p>",
+ o:["$200.000","$400.000","$500.000","$900.000"],k:2,
+ x:"El 25 % de $2.000.000 equivale a la cuarta parte: 2.000.000 ÷ 4 = <b>$500.000</b>.",
+ tr:"Cada distractor es el monto de otro rubro: $200.000 corresponde a otros gastos, $400.000 a transporte y $900.000 a alimentación. Quien confunde la fila de la tabla obtiene uno de esos valores."},
+
+{id:"B-I04",c:"I",nv:1,tema:"Tabla de doble entrada · total",
+ e:"<p>La tabla muestra el número de estudiantes por grado y jornada en un colegio.</p>",
+ f:'<table><tr><th>Grado</th><th>Mañana</th><th>Tarde</th></tr><tr><td>Sexto</td><td>32</td><td>28</td></tr><tr><td>Séptimo</td><td>30</td><td>35</td></tr><tr><td>Octavo</td><td>27</td><td>33</td></tr></table>',
+ pie:"Tabla. Estudiantes por grado y jornada",
+ q:"<p>¿Cuántos estudiantes hay en total en el grado séptimo?</p>",
+ o:["30 estudiantes","35 estudiantes","65 estudiantes","89 estudiantes"],k:2,
+ x:"Se suman las dos jornadas del grado séptimo: 30 + 35 = <b>65 estudiantes</b>.",
+ tr:"Los valores 30 y 35 corresponden a una sola jornada: quien lee la fila pero se queda en una columna elige alguno de los dos. El valor 89 suma la columna de la mañana completa, es decir, lee en la dirección equivocada."},
+
+{id:"B-I05",c:"I",nv:2,tema:"Gráfica de líneas · valor máximo",
+ e:"<p>La gráfica registra el número de visitantes de un museo entre 2020 y 2024.</p>",
+ f:SVG('0 0 460 280',
+   '<line x1="60" y1="30" x2="60" y2="220" stroke="#12131A" stroke-width="1.5"/><line x1="60" y1="220" x2="420" y2="220" stroke="#12131A" stroke-width="1.5"/>'+
+   [0,2,4,6,8].map(v=>'<line x1="54" y1="'+(220-v*22)+'" x2="60" y2="'+(220-v*22)+'" stroke="#12131A"/><text x="48" y="'+(224-v*22)+'" font-size="11" text-anchor="end">'+v+'</text><line x1="60" y1="'+(220-v*22)+'" x2="410" y2="'+(220-v*22)+'" stroke="#D8D2C6" stroke-dasharray="3 3"/>').join('')+
+   '<polyline points="100,176 175,132 250,66 325,110 400,88" fill="none" stroke="#72207E" stroke-width="2.5"/>'+
+   [[100,176],[175,132],[250,66],[325,110],[400,88]].map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4.5" fill="#72207E"/>').join('')+
+   [2020,2021,2022,2023,2024].map((a,i)=>'<text x="'+(100+i*75)+'" y="240" font-size="11" text-anchor="middle">'+a+'</text>').join('')+
+   '<text x="18" y="22" font-size="11" font-weight="600">Miles de visitantes</text>'),
+ pie:"Gráfica. Visitantes por año",
+ q:"<p>¿En cuál año el museo recibió el mayor número de visitantes?</p>",
+ o:["En 2021","En 2022","En 2023","En 2024"],k:1,
+ x:"El punto más alto de la gráfica corresponde a <b>2022</b>, con 7 mil visitantes aproximadamente. En los años siguientes la línea desciende y luego sube, pero sin alcanzar ese nivel.",
+ tr:"El año 2024 se elige con frecuencia porque la línea termina subiendo: quien lee la <b>tendencia final</b> en lugar de la altura de los puntos se equivoca. El punto más alto no siempre es el último."},
+
+{id:"B-I06",c:"I",nv:2,tema:"Diagrama de Venn · dos conjuntos",
+ e:"<p>El diagrama muestra los deportes que practican 80 estudiantes de un curso.</p>",
+ f:SVG('0 0 420 240',
+   '<circle cx="165" cy="120" r="85" fill="none" stroke="#12131A" stroke-width="1.8"/>'+
+   '<circle cx="255" cy="120" r="85" fill="none" stroke="#12131A" stroke-width="1.8"/>'+
+   '<text x="120" y="128" font-size="18" font-weight="700" text-anchor="middle">28</text>'+
+   '<text x="210" y="128" font-size="18" font-weight="700" text-anchor="middle">12</text>'+
+   '<text x="300" y="128" font-size="18" font-weight="700" text-anchor="middle">22</text>'+
+   '<text x="95" y="28" font-size="13" font-weight="600" text-anchor="middle">Fútbol</text>'+
+   '<text x="325" y="28" font-size="13" font-weight="600" text-anchor="middle">Natación</text>'+
+   '<line x1="103" y1="34" x2="125" y2="58" stroke="#12131A"/><line x1="317" y1="34" x2="295" y2="58" stroke="#12131A"/>'+
+   '<text x="210" y="228" font-size="11" fill="#6C6B75" text-anchor="middle">Los 18 estudiantes restantes no practican ninguno de los dos deportes.</text>'),
+ pie:"Diagrama. Deportes practicados",
+ q:"<p>¿Cuántos estudiantes practican fútbol?</p>",
+ o:["12 estudiantes","28 estudiantes","40 estudiantes","62 estudiantes"],k:2,
+ x:"El total de fútbol reúne a quienes practican solo fútbol y a quienes practican los dos deportes: 28 + 12 = <b>40 estudiantes</b>.",
+ tr:"El valor 28 cuenta únicamente la región exclusiva y deja fuera la intersección: es el error más frecuente en diagramas de Venn. El valor 62 suma las tres regiones del diagrama, incluyendo a quienes solo nadan."},
+
+{id:"B-I07",c:"I",nv:1,tema:"Tabla · identificación de tendencia",
+ e:"<p>La tabla registra la temperatura mínima de una ciudad durante cinco días.</p>",
+ f:'<table><tr><th>Día</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><th>Temperatura (°C)</th><td>14</td><td>12</td><td>10</td><td>8</td><td>6</td></tr></table>',
+ pie:"Tabla. Temperatura mínima diaria",
+ q:"<p>¿Cuál es la tendencia de la temperatura mínima durante los cinco días?</p>",
+ o:["Aumenta 2 °C cada día","Disminuye 2 °C cada día","Aumenta 4 °C cada día","Disminuye 4 °C cada día"],k:1,
+ x:"De un día al siguiente la temperatura baja siempre la misma cantidad: 14 → 12 → 10 → 8 → 6. La tendencia es que <b>disminuye 2 °C cada día</b>.",
+ tr:"La opción que habla de aumento invierte el sentido de la variación. Las de 4 °C corresponden al cambio entre días alternos (por ejemplo, del día 1 al día 3), no al cambio diario."},
+
+{id:"B-I08",c:"I",nv:2,tema:"Recta numérica · lectura de un punto",
+ e:"<p>En la recta numérica, el punto <i>P</i> señala el saldo de una cuenta bancaria en miles de pesos.</p>",
+ f:SVG('0 0 460 120',
+   '<line x1="40" y1="70" x2="420" y2="70" stroke="#12131A" stroke-width="1.8"/>'+
+   [-40,-20,0,20,40].map((v,i)=>'<line x1="'+(60+i*75)+'" y1="62" x2="'+(60+i*75)+'" y2="78" stroke="#12131A" stroke-width="1.5"/><text x="'+(60+i*75)+'" y="98" font-size="12" text-anchor="middle">'+v+'</text>').join('')+
+   [1,2,3,4].map(k=>[1,2,3,4].map(j=>'<line x1="'+(60+(k-1)*75+j*15)+'" y1="66" x2="'+(60+(k-1)*75+j*15)+'" y2="74" stroke="#6C6B75"/>').join('')).join('')+
+   '<circle cx="105" cy="70" r="6" fill="#F26B21"/><text x="105" y="46" font-size="14" font-weight="700" text-anchor="middle" fill="#F26B21">P</text>'),
+ pie:"Recta numérica. Saldo en miles de pesos",
+ q:"<p>¿Cuál es el saldo que señala el punto <i>P</i>?</p>",
+ o:["−45 mil pesos","−35 mil pesos","−25 mil pesos","35 mil pesos"],k:1,
+ x:"Entre −40 y −20 hay cinco espacios iguales, de modo que cada marca vale 4 unidades. El punto <i>P</i> está una marca a la derecha de −40: <b>−35 mil pesos</b>.",
+ tr:"El valor 35 mil olvida el signo y ubica el punto en el lado positivo. El valor −45 mil avanza en la dirección contraria, alejándose del cero en vez de acercarse."},
+
+{id:"B-I09",c:"I",nv:1,tema:"Plano cartesiano · coordenadas",
+ e:"<p>En el plano se ubicó la posición de una tienda dentro de un centro comercial.</p>",
+ f:SVG('0 0 320 300',
+   (function(){var s='';for(var i=0;i<=8;i++){s+='<line x1="'+(40+i*30)+'" y1="30" x2="'+(40+i*30)+'" y2="270" stroke="#D8D2C6"/><line x1="40" y1="'+(30+i*30)+'" x2="280" y2="'+(30+i*30)+'" stroke="#D8D2C6"/>';}
+   s+='<line x1="40" y1="270" x2="290" y2="270" stroke="#12131A" stroke-width="1.6"/><line x1="40" y1="20" x2="40" y2="270" stroke="#12131A" stroke-width="1.6"/>';
+   for(var k=1;k<=8;k++){s+='<text x="'+(40+k*30)+'" y="288" font-size="11" text-anchor="middle">'+k+'</text><text x="30" y="'+(274-k*30)+'" font-size="11" text-anchor="end">'+k+'</text>';}
+   s+='<circle cx="190" cy="150" r="6" fill="#F26B21"/><text x="200" y="142" font-size="13" font-weight="700">Tienda</text>';return s;})()),
+ pie:"Plano. Ubicación de la tienda",
+ q:"<p>¿Cuáles son las coordenadas de la tienda?</p>",
+ o:["(4, 5)","(5, 4)","(4, 4)","(5, 5)"],k:1,
+ x:"La tienda está sobre la quinta línea vertical y la cuarta horizontal. En un par ordenado se escribe primero la coordenada horizontal: <b>(5, 4)</b>.",
+ tr:"La opción (4, 5) invierte el orden del par ordenado, que es el error más frecuente al iniciarse en el plano cartesiano. Las otras dos repiten una misma coordenada en las dos posiciones."},
+
+{id:"B-I10",c:"I",nv:2,tema:"Tabla de frecuencias · moda",
+ e:"<p>La tabla registra la talla de calzado de 40 estudiantes.</p>",
+ f:'<table><tr><th>Talla</th><td>36</td><td>37</td><td>38</td><td>39</td><td>40</td></tr><tr><th>Estudiantes</th><td>5</td><td>9</td><td>14</td><td>8</td><td>4</td></tr></table>',
+ pie:"Tabla. Tallas de calzado",
+ q:"<p>¿Cuál es la talla que más se repite entre los estudiantes?</p>",
+ o:["La talla 37","La talla 38","La talla 39","La talla 40"],k:1,
+ x:"La mayor frecuencia de la tabla es 14, y corresponde a la <b>talla 38</b>. Esa es la moda del conjunto de datos.",
+ tr:"La talla 40 se elige al confundir la moda con el valor más alto de la variable, no con el más frecuente. La talla 37 corresponde a la segunda frecuencia más alta."},
+
+{id:"B-I11",c:"I",nv:2,tema:"Tabla · mediana de datos",
+ e:"<p>Se registró el número de libros leídos durante el año por siete estudiantes: 4, 9, 6, 2, 7, 5 y 8.</p>",
+ q:"<p>¿Cuál es la mediana del número de libros leídos?</p>",
+ o:["5 libros","6 libros","7 libros","8 libros"],k:1,
+ x:"Primero se ordenan los datos: 2, 4, 5, 6, 7, 8, 9. Con siete valores, la mediana es el cuarto: <b>6 libros</b>.",
+ tr:"El valor 7 resulta de tomar el dato central <b>sin ordenar</b> la lista, que es el error característico de este ítem. El valor 5 corresponde al promedio redondeado, no a la mediana."},
+
+{id:"B-I12",c:"I",nv:1,tema:"Tabla de precios · lectura combinada",
+ e:"<p>La tabla muestra el precio de tres productos en una tienda.</p>",
+ f:'<table><tr><th>Producto</th><th>Precio</th></tr><tr><td>Cuaderno</td><td>$6.500</td></tr><tr><td>Lapicero</td><td>$2.300</td></tr><tr><td>Marcador</td><td>$4.800</td></tr></table>',
+ pie:"Tabla. Lista de precios",
+ q:"<p>¿Cuánto debe pagar una persona que compra un cuaderno y dos lapiceros?</p>",
+ o:["$8.800","$11.100","$13.600","$15.900"],k:1,
+ x:"Un cuaderno cuesta $6.500 y dos lapiceros cuestan 2 × 2.300 = $4.600. El total es 6.500 + 4.600 = <b>$11.100</b>.",
+ tr:"El valor $8.800 suma un solo lapicero, ignorando la cantidad. El valor $13.600 duplica también el cuaderno. El valor $15.900 suma los tres productos de la lista."},
+
+{id:"B-F01",c:"F",nv:1,tema:"Promedio de un conjunto de datos",
+ e:"<p>La tabla registra los años de antigüedad de siete empleados de una empresa de logística.</p>",
+ f:'<table><tr><th>Empleado</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr><tr><th>Antigüedad</th><td>3</td><td>8</td><td>5</td><td>12</td><td>4</td><td>6</td><td>11</td></tr></table>',
+ pie:"Tabla. Antigüedad del personal",
+ q:"<p>¿Cuál es el promedio de antigüedad de los siete empleados?</p>",
+ o:["5 años","6 años","7 años","8 años"],k:2,
+ x:"La suma de los datos es 3 + 8 + 5 + 12 + 4 + 6 + 11 = 49, y hay siete empleados. El promedio es 49 ÷ 7 = <b>7 años</b>.",
+ tr:"El valor 6 es la mediana del conjunto, no el promedio: confundir ambas medidas es el error dominante. El valor 8 aparece al dividir entre 6 en lugar de entre 7."},
+
+{id:"B-F02",c:"F",nv:2,tema:"Porcentaje de una cantidad",
+ e:"<p>Una empresa de $350.000.000 en ventas anuales destina el 20 % de ese valor a publicidad.</p>",
+ q:"<p>¿Cuánto dinero destina la empresa a publicidad?</p>",
+ o:["$35.000.000","$70.000.000","$87.500.000","$175.000.000"],k:1,
+ x:"El 20 % equivale a la quinta parte: 350.000.000 ÷ 5 = <b>$70.000.000</b>. También puede calcularse como 350.000.000 × 0,20.",
+ tr:"El valor $35.000.000 corresponde al 10 %, es decir, se olvidó duplicar. El valor $87.500.000 es el 25 % y proviene de dividir entre 4. El valor $175.000.000 es la mitad del total."},
+
+{id:"B-F03",c:"F",nv:1,tema:"Proporcionalidad directa",
+ e:"<p>En una plaza de mercado, 3 kilogramos de naranjas cuestan $7.200.</p>",
+ q:"<p>¿Cuánto cuestan 5 kilogramos de naranjas al mismo precio?</p>",
+ o:["$9.600","$12.000","$14.400","$36.000"],k:1,
+ x:"El precio por kilogramo es 7.200 ÷ 3 = $2.400. Entonces 5 kilogramos cuestan 5 × 2.400 = <b>$12.000</b>.",
+ tr:"El valor $9.600 corresponde a 4 kilogramos: se sumó un kilo en vez de dos. El valor $36.000 multiplica el precio total por 5 sin dividir antes entre 3."},
+
+{id:"B-F04",c:"F",nv:1,tema:"Área de un rectángulo",
+ e:"<p>Una huerta escolar tiene forma rectangular, con 18 metros de largo y 7 metros de ancho.</p>",
+ q:"<p>¿Cuál es el área de la huerta?</p>",
+ o:["25 m²","50 m²","126 m²","252 m²"],k:2,
+ x:"El área de un rectángulo es largo por ancho: 18 × 7 = <b>126 m²</b>.",
+ tr:"El valor 50 m² es el perímetro (2 × 18 + 2 × 7), no el área: confundir ambas medidas es el error clásico. El valor 25 m² suma los dos lados y el 252 m² duplica el área."},
+
+{id:"B-F05",c:"F",nv:2,tema:"Perímetro de una figura",
+ e:"<p>Se desea cercar un terreno rectangular de 24 metros de largo por 15 metros de ancho.</p>",
+ q:"<p>¿Cuántos metros de cerca se necesitan para rodear todo el terreno?</p>",
+ o:["39 metros","78 metros","180 metros","360 metros"],k:1,
+ x:"El perímetro suma los cuatro lados: 24 + 15 + 24 + 15 = <b>78 metros</b>. También puede calcularse como 2 × (24 + 15).",
+ tr:"El valor 39 metros suma solo dos lados, es decir, olvida que el rectángulo tiene cuatro. El valor 360 metros es el área (24 × 15), que se mide en metros cuadrados y no sirve para cercar."},
+
+{id:"B-F06",c:"F",nv:1,tema:"Conversión de unidades de masa",
+ e:"<p>Una panadería recibe un pedido de 3,5 kilogramos de harina y debe empacarlo en bolsas de 250 gramos cada una.</p>",
+ q:"<p>¿Cuántas bolsas puede llenar con ese pedido?</p>",
+ o:["7 bolsas","10 bolsas","14 bolsas","35 bolsas"],k:2,
+ x:"Primero se convierte a gramos: 3,5 kg = 3.500 g. Luego se divide entre el contenido de cada bolsa: 3.500 ÷ 250 = <b>14 bolsas</b>.",
+ tr:"El valor 35 bolsas divide entre 100 en lugar de 250. El valor 7 bolsas usa bolsas de 500 g. El valor 10 aparece al dividir 3.500 entre 350, un error de lectura de la cifra."},
+
+{id:"B-F07",c:"F",nv:2,tema:"Descuento porcentual",
+ e:"<p>Una chaqueta cuesta $180.000 y el almacén ofrece un descuento del 15 % sobre ese precio.</p>",
+ q:"<p>¿Cuánto debe pagar el cliente por la chaqueta?</p>",
+ o:["$27.000","$153.000","$165.000","$207.000"],k:1,
+ x:"El descuento es el 15 % de 180.000, es decir, $27.000. El cliente paga 180.000 − 27.000 = <b>$153.000</b>.",
+ tr:"El valor $27.000 responde con el descuento en lugar del precio final, que es el error más frecuente en este ítem. El valor $207.000 suma el porcentaje en vez de restarlo."},
+
+{id:"B-F08",c:"F",nv:2,tema:"Volumen de un prisma",
+ e:"<p>Una caja con forma de prisma rectangular mide 40 cm de largo, 25 cm de ancho y 20 cm de alto.</p>",
+ q:"<p>¿Cuál es el volumen de la caja?</p>",
+ o:["85 cm³","1.000 cm³","3.700 cm³","20.000 cm³"],k:3,
+ x:"El volumen de un prisma rectangular es largo por ancho por alto: 40 × 25 × 20 = <b>20.000 cm³</b>.",
+ tr:"El valor 1.000 cm³ multiplica solo dos dimensiones (40 × 25) y olvida la altura. El valor 85 cm³ suma las tres medidas. El valor 3.700 cm³ corresponde al área superficial."},
+
+{id:"B-F09",c:"F",nv:2,tema:"Sucesión aritmética",
+ e:"<p>Un ahorro crece siguiendo el patrón: $15.000 · $23.000 · $31.000 · $39.000 · …</p>",
+ q:"<p>¿Cuál es el siguiente valor de la sucesión?</p>",
+ o:["$45.000","$47.000","$49.000","$78.000"],k:1,
+ x:"Entre un término y el siguiente la diferencia es siempre 8.000. Entonces el término que sigue es 39.000 + 8.000 = <b>$47.000</b>.",
+ tr:"El valor $78.000 duplica el último término, tratando la sucesión como si fuera multiplicativa. Los valores $45.000 y $49.000 usan diferencias de 6.000 y 10.000, que no corresponden al patrón."},
+
+{id:"B-F10",c:"F",nv:1,tema:"Probabilidad simple",
+ e:"<p>En una bolsa hay 12 fichas: 5 rojas, 4 verdes y 3 azules, todas del mismo tamaño. Se extrae una ficha sin mirar.</p>",
+ q:"<p>¿Cuál es la probabilidad de extraer una ficha verde?</p>",
+ o:[FR(3,12),FR(4,12),FR(5,12),FR(8,12)],k:1,
+ x:"Los casos favorables son las 4 fichas verdes y los casos posibles son las 12 fichas de la bolsa. La probabilidad es <b>4/12</b>, equivalente a 1/3.",
+ tr:"La fracción 8/12 corresponde a <b>no</b> sacar verde, es decir, al evento complementario. Las fracciones 3/12 y 5/12 usan el número de fichas azules y rojas."},
+
+{id:"B-F11",c:"F",nv:2,tema:"Números enteros · diferencia",
+ e:"<p>A las seis de la mañana un termómetro marcaba −4 °C y al mediodía marcaba 13 °C.</p>",
+ q:"<p>¿Cuántos grados subió la temperatura entre esas dos horas?</p>",
+ o:["9 grados","13 grados","17 grados","21 grados"],k:2,
+ x:"La variación es la temperatura final menos la inicial: 13 − (−4) = 13 + 4 = <b>17 grados</b>. En la recta numérica, el termómetro sube 4 grados hasta cero y 13 más después.",
+ tr:"El valor 9 grados resta en lugar de sumar (13 − 4), que es el error dominante al operar con negativos. El valor 13 ignora por completo la temperatura inicial."},
+
+{id:"B-F12",c:"F",nv:1,tema:"Proporcionalidad en una receta",
+ e:"<p>Una receta para 4 porciones de arroz con leche requiere 500 mililitros de leche.</p>",
+ q:"<p>¿Cuánta leche se necesita para preparar 10 porciones con la misma receta?</p>",
+ o:["1.000 mililitros","1.250 mililitros","1.500 mililitros","5.000 mililitros"],k:1,
+ x:"Cada porción requiere 500 ÷ 4 = 125 mL. Para 10 porciones se necesitan 10 × 125 = <b>1.250 mililitros</b>.",
+ tr:"El valor 1.000 mL duplica la receta original, es decir, sirve para 8 porciones y no para 10. El valor 5.000 mL multiplica por 10 sin dividir antes entre 4."},
+
+{id:"B-A01",c:"A",nv:2,tema:"Medidas de tendencia central",
+ e:"<p>Una tienda vende camisetas en cinco tallas. El administrador quiere saber cuál talla debe reponer con mayor cantidad, y para eso revisa las ventas del último mes.</p>",
+ q:"<p>¿Cuál medida estadística debe usar el administrador para tomar esa decisión?</p>",
+ o:["La moda, porque indica cuál es la talla que se vendió con mayor frecuencia.",
+    "La media, porque resume en un solo valor todas las tallas que se vendieron.",
+    "La mediana, porque señala la talla que ocupa la posición central del registro.",
+    "El rango, porque muestra la diferencia entre la talla mayor y la talla menor."],k:0,
+ x:"La decisión requiere identificar el dato que <b>más se repite</b>, y esa es la definición de moda. Reponer según el promedio de tallas no tiene sentido práctico, porque el promedio puede dar un valor que nadie compró.",
+ tr:"La media es la elección más frecuente por costumbre, pero promediar tallas produce un número intermedio que no corresponde necesariamente a una talla vendida. La mediana informa posición, no frecuencia."},
+
+{id:"B-A02",c:"A",nv:2,tema:"Unidades en una suma",
+ e:"<p>Un almacenista debe reportar la longitud total de tres rollos de cable: el primero mide 250 centímetros, el segundo 180 centímetros y el tercero 3 metros. Para el reporte escribe: 250 + 180 + 3 = 433 centímetros.</p>",
+ q:"<p>¿Es correcto el cálculo del almacenista?</p>",
+ o:["Sí, porque suma correctamente los tres valores registrados en la tabla.",
+    "Sí, porque el centímetro es la unidad que aparece en la mayoría de los datos.",
+    "No, porque el tercer rollo está en metros y debe convertirse antes de sumar.",
+    "No, porque el resultado debe expresarse en metros y no en centímetros."],k:2,
+ x:"El tercer rollo mide 3 metros, es decir, 300 centímetros. La longitud total es 250 + 180 + 300 = <b>730 centímetros</b>. No se pueden sumar cantidades expresadas en unidades distintas.",
+ tr:"Las dos alternativas que validan el cálculo apelan a la unidad «mayoritaria», que no es un criterio matemático. La que exige expresar el resultado en metros identifica un problema de presentación, no el error de fondo."},
+
+{id:"B-A03",c:"A",nv:2,tema:"Correspondencia entre tabla y gráfica",
+ e:"<p>La tabla registra los goles anotados por un equipo en cuatro partidos: 2, 5, 1 y 3. Un estudiante construyó una gráfica de barras en la que las alturas son, en ese mismo orden, 2, 5, 3 y 1.</p>",
+ q:"<p>¿La gráfica representa correctamente los datos de la tabla?</p>",
+ o:["Sí, porque las cuatro barras corresponden a los cuatro partidos registrados.",
+    "Sí, porque los valores de la gráfica y los de la tabla son exactamente los mismos.",
+    "No, porque los datos del tercer y del cuarto partido aparecen intercambiados.",
+    "No, porque la gráfica de barras no sirve para representar goles por partido."],k:2,
+ x:"Los valores usados son los mismos, pero el orden no coincide: el tercer partido tuvo 1 gol y aparece con 3, y el cuarto tuvo 3 goles y aparece con 1. La gráfica <b>no representa correctamente</b> la tabla.",
+ tr:"La alternativa que afirma que los valores son los mismos es cierta si se miran como conjunto, pero en una gráfica el orden identifica a cada partido. La que descarta el tipo de gráfica es falsa: las barras sí son adecuadas para datos por categoría."},
+
+{id:"B-A04",c:"A",nv:2,tema:"Validez de un procedimiento con porcentajes",
+ e:"<p>Un artículo cuesta $80.000. Un vendedor afirma que aplicar un descuento del 10 % y luego otro del 10 % equivale a aplicar un único descuento del 20 %.</p>",
+ q:"<p>¿Es correcta la afirmación del vendedor?</p>",
+ o:["Sí, porque los dos descuentos se aplican sobre el mismo precio de partida.",
+    "Sí, porque al sumar los dos porcentajes se obtiene exactamente el 20 % total.",
+    "No, porque el segundo descuento se calcula sobre un precio ya rebajado.",
+    "No, porque los descuentos sucesivos deben multiplicarse entre sí y dan 100 %."],k:2,
+ x:"El primer descuento deja el precio en $72.000. El segundo 10 % se calcula sobre esos $72.000 y son $7.200, de modo que el precio final es $64.800. Un descuento único del 20 % daría $64.000. <b>No son equivalentes.</b>",
+ tr:"Las dos alternativas afirmativas suponen que los porcentajes se suman, ignorando que la base cambia después del primer descuento. La última reconoce que hay multiplicación pero propone un resultado sin sentido."},
+
+{id:"B-A05",c:"A",nv:2,tema:"Representatividad de una muestra",
+ e:"<p>Un estudiante quiere saber cuál es el deporte preferido de los 600 estudiantes de su colegio. Para averiguarlo pregunta únicamente a los 20 integrantes del equipo de baloncesto.</p>",
+ q:"<p>¿Por qué el resultado de esa consulta puede diferir de la preferencia real del colegio?</p>",
+ o:["Porque las personas consultadas ya practican un deporte específico del colegio.",
+    "Porque la única forma de conocer la preferencia es preguntar a los 600 estudiantes.",
+    "Porque veinte personas son demasiadas para representar a un grupo de ese tamaño.",
+    "Porque las encuestas verbales resultan menos confiables que las escritas."],k:0,
+ x:"Consultar solo a quienes juegan baloncesto hace que el resultado favorezca ese deporte de antemano. La muestra no representa a los 600 estudiantes porque fue elegida con un <b>sesgo</b>.",
+ tr:"La alternativa que exige preguntar a todos confunde muestra con censo: una muestra bien elegida sí permite estimar. La que critica el tamaño invierte la relación, porque el problema no es cuántos son sino quiénes son."},
+
+{id:"B-A06",c:"A",nv:2,tema:"Comparación de dos ofertas",
+ e:"<p>Dos tiendas venden el mismo cuaderno. La tienda X ofrece 3 cuadernos por $12.000 y la tienda Y ofrece 5 cuadernos por $19.000.</p>",
+ q:"<p>¿Cuál tienda ofrece el mejor precio y por qué razón?</p>",
+ o:["La tienda X, porque el valor total de su paquete es menor que el de la tienda Y.",
+    "La tienda Y, porque ofrece más cuadernos por un valor cercano al de la tienda X.",
+    "La tienda X, porque cada cuaderno cuesta $4.000 y en la tienda Y cuesta $3.800.",
+    "La tienda Y, porque cada cuaderno cuesta $3.800 y en la tienda X cuesta $4.000."],k:3,
+ x:"Se compara el precio unitario: en X cada cuaderno cuesta 12.000 ÷ 3 = $4.000 y en Y cuesta 19.000 ÷ 5 = $3.800. La <b>tienda Y</b> ofrece el mejor precio.",
+ tr:"La alternativa que elige X por tener el paquete más barato compara totales de cantidades distintas, que no son comparables. La que elige Y sin calcular acierta en el resultado pero por una razón imprecisa, y la que invierte los precios unitarios llega a la conclusión contraria."}
+
+];
+/* ============ BANCO INTERMEDIO · niveles de desempeño 2 y 3 ============
+   Dos pasos encadenados. Distractores originados en errores de cálculo y en
+   errores de lectura de la representación. Argumentación ocasional. */
+const BANCO_INTERMEDIO=[
+
+{id:"M-I01",c:"I",nv:3,tema:"Barras agrupadas · comparación de series",
+ e:"<p>La gráfica compara las ventas trimestrales de una empresa, en millones de pesos, durante dos años.</p>",
+ f:SVG('0 0 480 290',
+   '<line x1="60" y1="30" x2="60" y2="220" stroke="#12131A" stroke-width="1.5"/><line x1="60" y1="220" x2="440" y2="220" stroke="#12131A" stroke-width="1.5"/>'+
+   [0,20,40,60,80].map(v=>'<line x1="54" y1="'+(220-v*2.2)+'" x2="60" y2="'+(220-v*2.2)+'" stroke="#12131A"/><text x="48" y="'+(224-v*2.2)+'" font-size="11" text-anchor="end">'+v+'</text><line x1="60" y1="'+(220-v*2.2)+'" x2="430" y2="'+(220-v*2.2)+'" stroke="#D8D2C6" stroke-dasharray="3 3"/>').join('')+
+   [[40,50],[55,50],[35,55],[60,70]].map(function(p,i){var x=85+i*90;
+     return '<rect x="'+x+'" y="'+(220-p[0]*2.2)+'" width="30" height="'+(p[0]*2.2)+'" fill="#72207E"/>'+
+            '<rect x="'+(x+32)+'" y="'+(220-p[1]*2.2)+'" width="30" height="'+(p[1]*2.2)+'" fill="#F26B21"/>'+
+            '<text x="'+(x+31)+'" y="238" font-size="12" text-anchor="middle">T'+(i+1)+'</text>';}).join('')+
+   '<rect x="150" y="258" width="12" height="12" fill="#72207E"/><text x="168" y="268" font-size="11">Año 2023</text>'+
+   '<rect x="260" y="258" width="12" height="12" fill="#F26B21"/><text x="278" y="268" font-size="11">Año 2024</text>'+
+   '<text x="18" y="22" font-size="11" font-weight="600">Millones</text>'),
+ pie:"Gráfica. Ventas trimestrales por año",
+ q:"<p>¿En cuál trimestre la diferencia de ventas entre los dos años fue mayor?</p>",
+ o:["En el primer trimestre","En el segundo trimestre","En el tercer trimestre","En el cuarto trimestre"],k:2,
+ x:"Las diferencias son: T1 → 10; T2 → 5; T3 → 20; T4 → 10 millones. La mayor diferencia se presenta en el <b>tercer trimestre</b>, donde las ventas pasan de 35 a 55 millones.",
+ tr:"El cuarto trimestre se elige con frecuencia porque tiene las barras <b>más altas</b>, pero la pregunta indaga por la diferencia entre ellas, no por su altura. Confundir magnitud con variación es el error central del ítem."},
+
+{id:"M-I02",c:"I",nv:2,tema:"Frecuencias acumuladas",
+ e:"<p>La tabla registra el tiempo de entrega, en minutos, de 60 pedidos de un restaurante.</p>",
+ f:'<table><tr><th>Tiempo (minutos)</th><th>Pedidos</th></tr><tr><td>[0 ; 10)</td><td>8</td></tr><tr><td>[10 ; 20)</td><td>15</td></tr><tr><td>[20 ; 30)</td><td>22</td></tr><tr><td>[30 ; 40)</td><td>10</td></tr><tr><td>[40 ; 50)</td><td>5</td></tr></table>',
+ pie:"Tabla. Tiempos de entrega",
+ q:"<p>¿Cuántos pedidos se entregaron en menos de 30 minutos?</p>",
+ o:["22 pedidos","37 pedidos","45 pedidos","52 pedidos"],k:2,
+ x:"Se acumulan las tres primeras clases: 8 + 15 + 22 = <b>45 pedidos</b>.",
+ tr:"El valor 22 toma solo la clase [20 ; 30) sin acumular las anteriores. El valor 52 incluye además la clase [30 ; 40), que ya supera los 30 minutos. Definir con precisión el límite del intervalo es la clave del ítem."},
+
+{id:"M-I03",c:"I",nv:3,tema:"Gráfica de líneas · mayor crecimiento",
+ e:"<p>La gráfica registra el número de afiliados, en miles, de una cooperativa entre 2019 y 2023.</p>",
+ f:'<table><tr><th>Año</th><td>2019</td><td>2020</td><td>2021</td><td>2022</td><td>2023</td></tr><tr><th>Afiliados (miles)</th><td>20</td><td>26</td><td>29</td><td>41</td><td>44</td></tr></table>',
+ pie:"Tabla. Afiliados por año",
+ q:"<p>¿En cuál periodo se presentó el mayor crecimiento en el número de afiliados?</p>",
+ o:["Entre 2019 y 2020","Entre 2020 y 2021","Entre 2021 y 2022","Entre 2022 y 2023"],k:2,
+ x:"Los crecimientos son: 6, 3, 12 y 3 miles de afiliados. El mayor corresponde al periodo <b>entre 2021 y 2022</b>.",
+ tr:"El periodo entre 2022 y 2023 se elige porque allí se alcanza el valor más alto de la serie, pero el crecimiento en ese tramo es de solo 3 mil. El ítem exige comparar diferencias, no niveles."},
+
+{id:"M-I04",c:"I",nv:2,tema:"Distribución · frecuencia relativa",
+ e:"<p>La tabla registra los puntajes obtenidos por 200 aspirantes en una prueba de admisión.</p>",
+ f:'<table><tr><th>Puntaje</th><th>Aspirantes</th></tr><tr><td>[50 ; 60)</td><td>30</td></tr><tr><td>[60 ; 70)</td><td>70</td></tr><tr><td>[70 ; 80)</td><td>60</td></tr><tr><td>[80 ; 90)</td><td>40</td></tr></table>',
+ pie:"Tabla. Puntajes de admisión",
+ q:"<p>¿Qué porcentaje de los aspirantes obtuvo un puntaje entre 60 y 70 puntos?</p>",
+ o:["15 %","30 %","35 %","50 %"],k:2,
+ x:"La frecuencia relativa es 70 ÷ 200 = 0,35, es decir, el <b>35 %</b> de los aspirantes.",
+ tr:"El 50 % resulta de acumular las dos primeras clases (100 de 200), es decir, de responder por «menos de 70» en lugar de «entre 60 y 70». El 15 % corresponde a la primera clase."},
+
+{id:"M-I05",c:"I",nv:3,tema:"Diagrama de Venn · tres conjuntos",
+ e:"<p>El diagrama muestra los idiomas que estudian 100 empleados de una compañía.</p>",
+ f:venn3(24,14,18,10,8,12,6,"Inglés","Francés","Portugués"),
+ pie:"Diagrama. Idiomas estudiados",
+ q:"<p>¿Cuántos empleados estudian exactamente dos idiomas?</p>",
+ o:["18 empleados","24 empleados","30 empleados","36 empleados"],k:2,
+ x:"Se suman únicamente las tres regiones de intersección doble, sin incluir la central: 10 + 8 + 12 = <b>30 empleados</b>. Los 6 del centro estudian tres idiomas, no dos.",
+ tr:"El valor 36 incluye a los 6 empleados de la región central, que estudian tres idiomas y no exactamente dos. Distinguir «al menos dos» de «exactamente dos» es lo que el ítem evalúa."},
+
+{id:"M-I06",c:"I",nv:3,tema:"Precio medio de una compra",
+ e:"<p>Una empresa compró un mismo insumo a tres proveedores distintos, según registra la tabla.</p>",
+ f:'<table><tr><th>Proveedor</th><th>Unidades</th><th>Precio unitario</th></tr><tr><td>Proveedor 1</td><td>10</td><td>$2.000</td></tr><tr><td>Proveedor 2</td><td>30</td><td>$3.000</td></tr><tr><td>Proveedor 3</td><td>10</td><td>$5.000</td></tr></table>',
+ pie:"Tabla. Compras por proveedor",
+ q:"<p>¿Cuál fue el precio promedio que la empresa pagó por unidad del insumo?</p>",
+ o:["$3.000","$3.200","$3.333","$3.500"],k:1,
+ x:"El costo total es 10(2.000) + 30(3.000) + 10(5.000) = $160.000 por 50 unidades. El precio promedio es 160.000 ÷ 50 = <b>$3.200</b>.",
+ tr:"El valor $3.333 promedia los tres precios unitarios sin ponderar por cantidad, y es el error dominante: el proveedor 2 vendió el triple de unidades y debe pesar más en el promedio."},
+
+{id:"M-I07",c:"I",nv:2,tema:"Comparación de rutas",
+ e:"<p>La tabla registra las distancias, en kilómetros, entre cuatro puntos de un recorrido de reparto.</p>",
+ f:'<table><tr><th>Tramo</th><th>Distancia</th></tr><tr><td>A → B</td><td>12 km</td></tr><tr><td>B → D</td><td>9 km</td></tr><tr><td>A → C</td><td>8 km</td></tr><tr><td>C → D</td><td>15 km</td></tr></table>',
+ pie:"Tabla. Distancias entre puntos",
+ q:"<p>Un repartidor debe ir de A hasta D. ¿Cuál ruta le conviene y cuántos kilómetros recorre?</p>",
+ o:["La ruta A → B → D, con 21 kilómetros","La ruta A → C → D, con 23 kilómetros",
+    "La ruta A → B → D, con 23 kilómetros","La ruta A → C → D, con 21 kilómetros"],k:0,
+ x:"La ruta por B mide 12 + 9 = 21 km y la ruta por C mide 8 + 15 = 23 km. Conviene la <b>ruta A → B → D, con 21 kilómetros</b>.",
+ tr:"Las dos alternativas que cruzan ruta y distancia detectan si el estudiante calcula ambas sumas o solo una. Elegir la ruta por C es frecuente porque su primer tramo es el más corto, pero el segundo compensa con creces."},
+
+{id:"M-I08",c:"I",nv:2,tema:"Secuencia de instrucciones",
+ e:"<p>Una máquina procesa un número siguiendo tres pasos en orden:</p><p style='margin-left:16px'><b>Paso 1.</b> Divide el número entre 4.<br><b>Paso 2.</b> Suma 10 al resultado anterior.<br><b>Paso 3.</b> Multiplica por 3 el resultado anterior.</p>",
+ q:"<p>Si se ingresa el número 24, ¿cuál es el valor que entrega la máquina?</p>",
+ o:["16","42","48","102"],k:2,
+ x:"Paso 1: 24 ÷ 4 = 6. Paso 2: 6 + 10 = 16. Paso 3: 16 × 3 = <b>48</b>.",
+ tr:"El valor 16 se detiene en el paso 2 y omite el último. El valor 102 altera el orden: multiplica antes de sumar (24 ÷ 4 × 3 + 10 no da 102, pero sí lo hace 24 + 10 = 34 por 3). El orden de las operaciones es lo que el ítem evalúa."},
+
+{id:"M-I09",c:"I",nv:3,tema:"Tarifa por tramos de consumo",
+ e:"<p>Una empresa de acueducto cobra el consumo mensual por tramos, según la tabla.</p>",
+ f:'<table><tr><th>Tramo de consumo</th><th>Valor por m³</th></tr><tr><td>Primeros 15 m³</td><td>$1.200</td></tr><tr><td>Del m³ 16 al 30</td><td>$1.800</td></tr><tr><td>Más de 30 m³</td><td>$2.500</td></tr></table>',
+ pie:"Tabla. Tarifas por tramos",
+ q:"<p>¿Cuánto debe pagar un hogar que consumió 28 m³ en el mes?</p>",
+ o:["$33.600","$41.400","$50.400","$70.000"],k:1,
+ x:"Los primeros 15 m³ cuestan 15 × 1.200 = $18.000. Los 13 m³ restantes se cobran a $1.800: 13 × 1.800 = $23.400. El total es <b>$41.400</b>.",
+ tr:"El valor $50.400 aplica la tarifa de $1.800 a todo el consumo, ignorando que el primer tramo es más barato. El valor $33.600 aplica $1.200 a los 28 m³. Un cobro por tramos nunca se resuelve con una sola multiplicación."},
+
+{id:"M-I10",c:"I",nv:2,tema:"Velocidad en un tramo",
+ e:"<p>La tabla registra la distancia acumulada por un ciclista durante su entrenamiento.</p>",
+ f:'<table><tr><th>Tiempo (horas)</th><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>Distancia (km)</th><td>0</td><td>18</td><td>40</td><td>55</td></tr></table>',
+ pie:"Tabla. Distancia acumulada",
+ q:"<p>¿Cuál fue la velocidad del ciclista durante la segunda hora del entrenamiento?</p>",
+ o:["15 km/h","18 km/h","20 km/h","22 km/h"],k:3,
+ x:"Durante la segunda hora el ciclista pasó de 18 km a 40 km, es decir, recorrió 40 − 18 = 22 km en una hora: su velocidad fue de <b>22 km/h</b>.",
+ tr:"El valor 40 km/h se descarta rápido, pero 20 km/h es tentador porque es la velocidad promedio de las dos primeras horas. El valor 15 km/h corresponde a la tercera hora. La tabla da distancias <b>acumuladas</b>, no por tramo."},
+
+{id:"M-F01",c:"F",nv:3,tema:"Descuentos sucesivos",
+ e:"<p>Un almacén aplica a un artículo de $200.000 un primer descuento del 20 % y, sobre el precio resultante, un segundo descuento del 10 %.</p>",
+ q:"<p>¿Cuál es el precio final del artículo?</p>",
+ o:["$140.000","$144.000","$146.000","$160.000"],k:1,
+ x:"El primer descuento deja el precio en 200.000 × 0,80 = $160.000. El segundo se calcula sobre ese valor: 160.000 × 0,90 = <b>$144.000</b>.",
+ tr:"El valor $140.000 suma los porcentajes (30 % de descuento único), que es el error dominante: los descuentos sucesivos se multiplican, no se suman. El valor $160.000 aplica solo el primero."},
+
+{id:"M-F02",c:"F",nv:3,tema:"Proporcionalidad compuesta",
+ e:"<p>Cinco impresoras iguales producen 900 hojas en 3 horas de funcionamiento continuo.</p>",
+ q:"<p>¿Cuántas hojas producen 8 impresoras del mismo tipo en 5 horas?</p>",
+ o:["1.440 hojas","2.400 hojas","3.000 hojas","3.600 hojas"],k:1,
+ x:"Rendimiento unitario: 900 ÷ (5 × 3) = 60 hojas por impresora y por hora. Con 8 impresoras durante 5 horas: 8 × 5 × 60 = <b>2.400 hojas</b>.",
+ tr:"El valor 1.440 aplica solo el aumento de impresoras (900 × 8/5) y olvida el cambio de tiempo. Reducir el problema al rendimiento por unidad y por hora evita encadenar dos reglas de tres."},
+
+{id:"M-F03",c:"F",nv:2,tema:"Área de una figura compuesta",
+ e:"<p>Un terreno está formado por un rectángulo de 12 m de base y 8 m de altura, sobre el cual se levanta un triángulo de la misma base y 5 m de altura.</p>",
+ q:"<p>¿Cuál es el área total del terreno?</p>",
+ o:["96 m²","126 m²","156 m²","216 m²"],k:1,
+ x:"Área del rectángulo: 12 × 8 = 96 m². Área del triángulo: (12 × 5) ÷ 2 = 30 m². Área total: 96 + 30 = <b>126 m²</b>.",
+ tr:"El valor 156 m² olvida dividir entre 2 el área del triángulo, que es el error más frecuente en figuras compuestas. El valor 96 m² considera solo el rectángulo."},
+
+{id:"M-F04",c:"F",nv:2,tema:"Perímetro con el teorema de Pitágoras",
+ e:"<p>Una vela triangular tiene forma de triángulo rectángulo, con catetos de 6 metros y 8 metros. Se desea reforzar todo su borde con una cinta.</p>",
+ q:"<p>¿Cuántos metros de cinta se necesitan?</p>",
+ o:["14 metros","24 metros","28 metros","48 metros"],k:1,
+ x:"La hipotenusa mide √(6² + 8²) = √100 = 10 m. El perímetro es 6 + 8 + 10 = <b>24 metros</b>.",
+ tr:"El valor 14 metros suma solo los catetos, omitiendo el lado que se obtiene con Pitágoras. El valor 48 metros corresponde al doble del área del triángulo (6 × 8), no a una longitud."},
+
+{id:"M-F05",c:"F",nv:3,tema:"Sistema de dos ecuaciones",
+ e:"<p>En una cafetería, 2 cafés y 3 panes cuestan $13.000. Además, 4 cafés y 1 pan cuestan $16.000.</p>",
+ q:"<p>¿Cuál es el precio de un pan?</p>",
+ o:["$2.000","$2.500","$3.000","$3.500"],k:0,
+ x:"De la segunda relación, un pan cuesta 16.000 − 4<i>c</i>. Al sustituir en la primera: 2<i>c</i> + 3(16.000 − 4<i>c</i>) = 13.000, de donde <i>c</i> = $3.500 y el pan cuesta <b>$2.000</b>. Comprobación: 2(3.500) + 3(2.000) = 13.000.",
+ tr:"El valor $3.500 es el precio del café: responder con la variable equivocada es el error más frecuente en sistemas, y por eso siempre aparece entre las opciones."},
+
+{id:"M-F06",c:"F",nv:2,tema:"Interés simple",
+ e:"<p>Una persona invierte $5.000.000 a una tasa de interés simple del 8 % anual durante 3 años, sin retiros ni aportes.</p>",
+ q:"<p>¿Cuál es el monto total que recibe al final de los tres años?</p>",
+ o:["$1.200.000","$5.400.000","$6.200.000","$6.298.560"],k:2,
+ x:"Los intereses son 5.000.000 × 0,08 × 3 = $1.200.000. El monto total es 5.000.000 + 1.200.000 = <b>$6.200.000</b>.",
+ tr:"El valor $1.200.000 responde con los intereses en lugar del monto total. El valor $6.298.560 corresponde al interés <b>compuesto</b>, que no es el régimen indicado en el enunciado."},
+
+{id:"M-F07",c:"F",nv:3,tema:"Probabilidad con reposición",
+ e:"<p>Una urna contiene 6 balotas rojas y 4 azules. Se extrae una balota, se anota su color y <b>se devuelve</b> a la urna; luego se extrae otra.</p>",
+ q:"<p>¿Cuál es la probabilidad de que las dos balotas extraídas sean rojas?</p>",
+ o:[FR(1,3),FR(9,25),FR(3,5),FR(6,10)],k:1,
+ x:"Como la balota se devuelve, la composición no cambia: P = (6/10) × (6/10) = 36/100 = <b>9/25</b>.",
+ tr:"La fracción 1/3 corresponde a la extracción <b>sin</b> reposición (6/10 × 5/9), justamente el escenario que el enunciado descarta. Las fracciones 3/5 y 6/10 consideran solo la primera extracción."},
+
+{id:"M-F08",c:"F",nv:2,tema:"Principio multiplicativo",
+ e:"<p>Un restaurante ofrece un menú del día compuesto por una entrada, un plato fuerte y un postre. Hay 4 entradas, 5 platos fuertes y 3 postres disponibles.</p>",
+ q:"<p>¿Cuántos menús diferentes se pueden armar?</p>",
+ o:["12 menús","20 menús","60 menús","120 menús"],k:2,
+ x:"Por el principio multiplicativo, se multiplican las opciones de cada categoría: 4 × 5 × 3 = <b>60 menús</b>.",
+ tr:"El valor 12 suma las opciones (4 + 5 + 3), tratando la elección como si fuera excluyente. El valor 20 multiplica solo dos categorías y olvida los postres."},
+
+{id:"M-F09",c:"F",nv:3,tema:"Sucesión geométrica",
+ e:"<p>El número de descargas de una aplicación se duplica cada mes. En el primer mes se registraron 3.000 descargas.</p>",
+ q:"<p>¿Cuántas descargas se registran en el séptimo mes?</p>",
+ o:["21.000 descargas","96.000 descargas","192.000 descargas","384.000 descargas"],k:2,
+ x:"Del primer al séptimo mes transcurren <b>seis</b> duplicaciones: 3.000 × 2⁶ = 3.000 × 64 = <b>192.000 descargas</b>.",
+ tr:"El valor 384.000 cuenta siete duplicaciones en lugar de seis, que es el error de conteo más frecuente en este tipo de ítem. El valor 21.000 multiplica por 7, tratando un crecimiento multiplicativo como si fuera aditivo."},
+
+{id:"M-F10",c:"F",nv:3,tema:"Promedio con un dato faltante",
+ e:"<p>Un estudiante necesita que el promedio de sus cinco notas sea exactamente 4,0. Ya tiene cuatro notas: 3,5 · 4,0 · 3,2 · 4,5.</p>",
+ q:"<p>¿Cuál debe ser la quinta nota para lograr ese promedio?</p>",
+ o:["3,8","4,0","4,5","4,8"],k:3,
+ x:"Para que el promedio de cinco notas sea 4,0, la suma debe ser 5 × 4,0 = 20. Las cuatro notas suman 15,2, de modo que la quinta debe ser 20 − 15,2 = <b>4,8</b>.",
+ tr:"El valor 4,0 supone que basta con obtener la nota deseada en la evaluación restante, sin advertir que tres de las cuatro notas previas están por debajo de la meta. Reconstruir la <b>suma total</b> es el procedimiento que el ítem evalúa."},
+
+{id:"M-F11",c:"F",nv:3,tema:"Volumen, capacidad y caudal",
+ e:"<p>Un tanque con forma de prisma rectangular mide 1,2 m de largo, 0,8 m de ancho y 0,5 m de alto. Se llena con una bomba que suministra 12 litros por minuto. Recuerde que 1 m³ equivale a 1.000 litros.</p>",
+ q:"<p>¿Cuánto tiempo tarda en llenarse el tanque por completo?</p>",
+ o:["4 minutos","40 minutos","48 minutos","400 minutos"],k:1,
+ x:"El volumen es 1,2 × 0,8 × 0,5 = 0,48 m³, es decir, 480 litros. El tiempo es 480 ÷ 12 = <b>40 minutos</b>.",
+ tr:"El valor 4 minutos omite la conversión de metros cúbicos a litros. El valor 400 minutos desplaza la coma un lugar de más al convertir. Fijar primero el volumen en litros y solo después dividir por el caudal evita ambos errores."},
+
+{id:"M-F12",c:"F",nv:2,tema:"Escala cartográfica",
+ e:"<p>En un mapa dibujado a escala 1:200.000, la distancia entre dos poblaciones es de 12 centímetros.</p>",
+ q:"<p>¿Cuál es la distancia real entre las dos poblaciones?</p>",
+ o:["2,4 kilómetros","24 kilómetros","240 kilómetros","2.400 kilómetros"],k:1,
+ x:"Cada centímetro del mapa representa 200.000 cm reales, es decir, 2 km. Entonces 12 cm equivalen a 12 × 2 = <b>24 kilómetros</b>.",
+ tr:"Los tres distractores provienen de errores en el corrimiento de la coma al convertir centímetros a kilómetros (1 km = 100.000 cm). Traducir primero la escala a «cuántos km representa 1 cm» reduce el riesgo."},
+
+{id:"M-A01",c:"A",nv:3,tema:"Escala de una gráfica",
+ e:"<p>Un noticiero presenta una gráfica de barras sobre el desempleo en tres meses: 10,2 %, 10,5 % y 10,8 %. El eje vertical de la gráfica comienza en 10 % y termina en 11 %, de modo que la última barra se ve casi tres veces más alta que la primera.</p>",
+ q:"<p>El presentador concluye que «el desempleo casi se triplicó en tres meses». ¿Cómo debe evaluarse esa conclusión?</p>",
+ o:["Es válida, porque la tercera barra es casi tres veces más alta que la primera.",
+    "Es válida, porque el desempleo creció de manera sostenida durante los tres meses.",
+    "No es válida, porque el eje no inicia en cero y exagera una diferencia de 0,6 puntos.",
+    "No es válida, porque para comparar meses distintos se requiere el mismo número de encuestados."],k:2,
+ x:"La diferencia real entre el primer y el tercer mes es de <b>0,6 puntos porcentuales</b>, un aumento cercano al 6 % relativo. La impresión visual proviene de que el eje arranca en 10 %, no en 0.",
+ tr:"La alternativa que valida la conclusión por la altura de las barras es la más atractiva, porque describe correctamente lo que se ve: el ítem evalúa la capacidad de no confiar en la impresión visual."},
+
+{id:"M-A02",c:"A",nv:3,tema:"Media frente a mediana",
+ e:"<p>Seis viviendas de una cuadra tienen los siguientes avalúos, en millones de pesos: 180 · 190 · 200 · 200 · 210 · 1.400.</p>",
+ q:"<p>Un corredor informa que «el avalúo promedio de la cuadra es de 396 millones». ¿Qué medida describe mejor el avalúo típico de la cuadra?</p>",
+ o:["El promedio, porque incluye la información de las seis viviendas de la cuadra.",
+    "La mediana, de 200 millones, porque un avalúo muy alto desplaza el promedio.",
+    "El promedio, porque la mediana descarta la mitad de los datos disponibles.",
+    "La moda, de 1.400 millones, porque corresponde al avalúo de mayor valor."],k:1,
+ x:"El promedio se ve arrastrado por la vivienda de 1.400 millones y da un valor que <b>ninguna vivienda tiene</b>. La mediana es el promedio de los dos datos centrales, 200 y 200, es decir, <b>200 millones</b>, que sí describe la cuadra.",
+ tr:"La alternativa que llama moda al valor de 1.400 invierte la definición: la moda es el dato que más se repite y aquí es 200. Defender el promedio por «incluir todo» confunde exhaustividad con representatividad."},
+
+{id:"M-A03",c:"A",nv:2,tema:"Error en el cálculo de un área",
+ e:"<p>Para calcular el área de un triángulo de base 14 cm y altura 9 cm, un estudiante propone:</p><p><b>Paso 1.</b> Multiplicar 14 por 9, obteniendo 126.<br><b>Paso 2.</b> Escribir el resultado como 126 cm².</p>",
+ q:"<p>¿El procedimiento es correcto? Si no lo es, ¿cómo se corrige?</p>",
+ o:["Es correcto, porque el área siempre se obtiene multiplicando la base por la altura.",
+    "No es correcto; después del paso 1 debe dividirse el resultado entre 2, dando 63 cm².",
+    "No es correcto; en el paso 1 debe sumarse la base con la altura, dando 23 cm².",
+    "No es correcto; el resultado del paso 1 debe multiplicarse por 2, dando 252 cm²."],k:1,
+ x:"El producto base por altura corresponde al área del <b>rectángulo</b> que contiene al triángulo. El triángulo ocupa exactamente la mitad, de modo que el área es 126 ÷ 2 = <b>63 cm²</b>.",
+ tr:"La alternativa que valida el procedimiento generaliza la fórmula del rectángulo a todas las figuras. La que propone sumar confunde área con perímetro, y la que multiplica por 2 invierte la corrección necesaria."},
+
+{id:"M-A04",c:"A",nv:3,tema:"Asociación y causalidad",
+ e:"<p>Un estudio en una ciudad costera encontró que en los meses con mayor venta de helados también se registra el mayor número de quemaduras solares.</p>",
+ q:"<p>Un analista concluye que «comer helado aumenta el riesgo de quemaduras solares». ¿Cómo debe evaluarse esa conclusión?</p>",
+ o:["Es válida, porque las dos variables aumentan y disminuyen en los mismos meses.",
+    "Es válida, porque el estudio abarcó todos los meses del año en esa ciudad.",
+    "No es válida, porque la temperatura del mes explica el aumento de ambas variables.",
+    "No es válida, porque se necesitarían datos de otras ciudades costeras del país."],k:2,
+ x:"Las dos variables suben juntas porque ambas dependen de una tercera: los meses calurosos. Esa tercera variable se denomina <b>variable de confusión</b>, y su presencia impide concluir que una cause la otra.",
+ tr:"La alternativa que rechaza la conclusión pidiendo más ciudades acierta en el veredicto pero falla en la razón: el problema no es la cobertura del estudio sino la interpretación causal de una asociación."},
+
+{id:"M-A05",c:"A",nv:3,tema:"Proporcionalidad directa e inversa",
+ e:"<p>Seis obreros pintan una fachada en 10 días. Un contratista afirma que «con 12 obreros la fachada se pintará en 20 días, porque al duplicar los obreros se duplica el resultado».</p>",
+ q:"<p>¿Es correcta la afirmación del contratista?</p>",
+ o:["Sí, porque al duplicar el número de obreros se duplica también el rendimiento.",
+    "Sí, porque el tiempo y el número de obreros varían siempre en el mismo sentido.",
+    "No, porque a mayor número de obreros menor es el tiempo: serán 5 días.",
+    "No, porque el tiempo no depende del número de obreros sino del área por pintar."],k:2,
+ x:"El número de obreros y el tiempo son magnitudes <b>inversamente proporcionales</b>: al duplicar los obreros, el tiempo se reduce a la mitad. La fachada se pintará en 10 ÷ 2 = <b>5 días</b>.",
+ tr:"Las dos alternativas afirmativas tratan la relación como directamente proporcional. La última niega toda relación entre las variables, cuando el trabajo total sí se reparte entre quienes lo ejecutan."},
+
+{id:"M-A06",c:"A",nv:3,tema:"Interpretación de una pendiente",
+ e:"<p>El cobro mensual de un servicio de internet está dado por la expresión</p><p style='text-align:center;font-family:var(--mono);font-size:16px'>C(<i>g</i>) = 2.500<i>g</i> + 45.000</p><p>donde <i>g</i> es la cantidad de gigabytes adicionales consumidos en el mes.</p>",
+ q:"<p>¿Cuál es la interpretación correcta de los valores 2.500 y 45.000?</p>",
+ o:["2.500 es el costo de cada gigabyte adicional y 45.000 es el cargo fijo mensual.",
+    "2.500 es el número de gigabytes incluidos y 45.000 es el costo total del plan.",
+    "2.500 es el costo promedio del servicio y 45.000 es el valor del primer gigabyte.",
+    "2.500 es el descuento por gigabyte y 45.000 es el consumo máximo permitido."],k:0,
+ x:"En un modelo lineal, el coeficiente de la variable indica cuánto cambia el costo por cada unidad adicional, y el término independiente es el valor cuando <i>g</i> = 0. Aquí, <b>$2.500 por gigabyte adicional</b> y <b>$45.000 de cargo fijo</b>.",
+ tr:"Las alternativas incorrectas asignan a los números un significado que no corresponde a su posición en la expresión. Verificar qué ocurre cuando <i>g</i> = 0 identifica de inmediato al término independiente."},
+
+{id:"M-A07",c:"A",nv:3,tema:"Suficiencia de la información",
+ e:"<p>Una tienda vende camisas a $45.000 cada una y ofrece un descuento a partir de cierta cantidad de unidades, sin especificar cuál es esa cantidad ni cuál es el porcentaje del descuento.</p>",
+ q:"<p>¿Es posible calcular cuánto paga un cliente que compra 8 camisas?</p>",
+ o:["Sí, porque basta con multiplicar el precio unitario por las ocho camisas.",
+    "Sí, porque el descuento se aplica siempre sobre el valor total de la compra.",
+    "No, porque se desconoce a partir de cuántas unidades aplica el descuento.",
+    "No, porque se desconoce cuántas camisas hay disponibles en el inventario."],k:2,
+ x:"Sin saber a partir de qué cantidad se activa el descuento ni de qué porcentaje se trata, <b>no puede determinarse</b> si la compra de 8 camisas se cobra a precio pleno o con rebaja.",
+ tr:"La alternativa que propone multiplicar directamente ignora la condición del descuento y es la más elegida. La que menciona el inventario señala un dato irrelevante: la disponibilidad no afecta el precio."},
+
+{id:"M-A08",c:"A",nv:2,tema:"Estimación y razonabilidad de un resultado",
+ e:"<p>Un estudiante calcula el 18 % de $620.000 y obtiene como resultado $1.116.000.</p>",
+ q:"<p>¿Cómo puede saber, sin repetir la operación, que ese resultado es incorrecto?</p>",
+ o:["Porque el 18 % de una cantidad debe ser menor que la cantidad original.",
+    "Porque el 18 % de $620.000 siempre debe terminar en una cifra par.",
+    "Porque el resultado de un porcentaje nunca puede contener seis dígitos.",
+    "Porque el 18 % de $620.000 debe ser mayor que la mitad de esa cantidad."],k:0,
+ x:"Un porcentaje menor que 100 % siempre produce un valor <b>menor</b> que la cantidad de partida. Como $1.116.000 supera los $620.000, el resultado es imposible sin necesidad de calcular. El valor correcto es $111.600.",
+ tr:"El error del estudiante fue desplazar la coma: multiplicó por 1,8 en lugar de 0,18. Las alternativas sobre cifras pares o número de dígitos proponen reglas inventadas, sin fundamento aritmético."}
+
+];
+/* ============ BANCO AVANZADO · niveles de desempeño 3 y 4 ============ */
+const BANCO_AVANZADO=[
+
+{id:"AL-01",c:"I",nv:4,tema:"Aleatorio · dispersión relativa",
+ e:"<p>Una empresa de alimentos controla el peso de dos productos envasados en líneas distintas. La tabla resume el comportamiento de 500 muestras de cada línea.</p>",
+ f:'<table><tr><th>Línea</th><th>Peso promedio</th><th>Desviación estándar</th></tr><tr><td>Línea A</td><td>500 g</td><td>4 g</td></tr><tr><td>Línea B</td><td>250 g</td><td>3 g</td></tr></table>',
+ pie:"Tabla. Control de peso por línea",
+ q:"<p>El jefe de calidad debe informar cuál de las dos líneas es <b>más homogénea</b> en relación con el peso que produce. ¿Cuál es la conclusión correcta?</p>",
+ o:["La línea B, porque su desviación estándar es menor que la de la línea A.",
+    "La línea A, porque su desviación representa el 0,8 % de su peso promedio, mientras que en B representa el 1,2 %.",
+    "Las dos líneas son igualmente homogéneas, porque en ambas la desviación es menor que 5 g.",
+    "La línea A, porque su peso promedio es el doble del de la línea B."], k:1,
+ x:"Comparar desviaciones de variables con promedios distintos exige usar la dispersión <b>relativa</b> (coeficiente de variación = desviación ÷ promedio). Línea A: 4/500 = 0,8 %. Línea B: 3/250 = 1,2 %. La línea A varía menos respecto a su propia escala.",
+ tr:"El error dominante es elegir la línea B por tener menor desviación absoluta. Equivale a afirmar que un error de 3 cm midiendo una mesa es más grave que uno de 4 cm midiendo un edificio."},
+
+{id:"NU-01",c:"F",nv:3,tema:"Numérico · promedio ponderado con incógnita",
+ e:"<p>En un curso, la nota definitiva pondera tres cortes: el primero vale el 25 %, el segundo el 35 % y el tercero el 40 %. Un estudiante obtuvo 2,8 en el primer corte y 3,6 en el segundo. La nota mínima para aprobar es 3,4.</p>",
+ q:"<p>¿Cuál es la nota mínima que debe obtener el estudiante en el tercer corte para aprobar la asignatura?</p>",
+ o:["3,4","3,6","3,8","4,0"], k:1,
+ x:"Aportes acumulados: 0,25 × 2,8 = 0,70 y 0,35 × 3,6 = 1,26, que suman 1,96. Se requiere 1,96 + 0,40<i>x</i> ≥ 3,4, luego 0,40<i>x</i> ≥ 1,44 y <i>x</i> ≥ <b>3,6</b>.",
+ tr:"La opción 3,4 aparece al suponer que basta con obtener la nota de aprobación, ignorando que las notas previas están por debajo de la meta. La opción 4,0 surge de promediar sin ponderar. Ponderar no es promediar."},
+
+{id:"AL-02",c:"A",nv:4,tema:"Aleatorio · probabilidad condicional",
+ e:"<p>Una institución analizó los resultados de una prueba diagnóstica aplicada a 500 estudiantes de dos programas.</p>",
+ f:'<table><tr><th>Programa</th><th>Aprobaron</th><th>No aprobaron</th><th>Total</th></tr><tr><td>Ingeniería</td><td>180</td><td>120</td><td>300</td></tr><tr><td>Administración</td><td>140</td><td>60</td><td>200</td></tr><tr><th>Total</th><th>320</th><th>180</th><th>500</th></tr></table>',
+ pie:"Tabla. Resultados por programa",
+ q:"<p>Un analista afirma: «Como aprobó el 70 % de Administración y solo el 60 % de Ingeniería, si se escoge al azar un estudiante que aprobó, es más probable que sea de Administración». ¿Es correcta la afirmación?</p>",
+ o:["Sí, porque el porcentaje de aprobación de Administración es mayor que el de Ingeniería.",
+    "Sí, porque 140 de 200 estudiantes de Administración aprobaron, y esa razón es la más alta de la tabla.",
+    "No, porque entre los 320 estudiantes que aprobaron, 180 son de Ingeniería y 140 de Administración, de modo que es más probable que sea de Ingeniería.",
+    "No, porque para decidirlo se necesitaría conocer el número de estudiantes que presentó la prueba en cada programa, dato que la tabla no proporciona."], k:2,
+ x:"El analista confunde dos condicionales distintas. P(aprobar | Administración) = 140/200 = 0,70 sí es mayor. Pero la pregunta invierte la condición: P(Administración | aprobó) = 140/320 ≈ 0,44 frente a P(Ingeniería | aprobó) = 180/320 ≈ 0,56.",
+ tr:"Las dos alternativas afirmativas repiten el mismo razonamiento erróneo con distinta redacción: es la <b>inversión de la condicional</b>. La alternativa que reclama datos faltantes es falsa: la tabla sí contiene los totales por programa."},
+
+{id:"VA-01",c:"F",nv:3,tema:"Variacional · punto de equilibrio",
+ e:"<p>Un operador de telefonía ofrece dos planes para llamadas internacionales:</p><p style='margin-left:16px'>· <b>Plan A:</b> $35.000 fijos al mes más $80 por minuto consumido.<br>· <b>Plan B:</b> $15.000 fijos al mes más $130 por minuto consumido.</p>",
+ q:"<p>¿A partir de cuántos minutos mensuales el Plan A resulta más económico que el Plan B?</p>",
+ o:["A partir de 200 minutos.","A partir de 250 minutos.","A partir de 400 minutos.","A partir de 500 minutos."], k:2,
+ x:"Se igualan los costos: 35.000 + 80<i>m</i> = 15.000 + 130<i>m</i>, de donde 20.000 = 50<i>m</i> y <i>m</i> = <b>400 minutos</b>. Antes de ese punto conviene B; después, A. En 400 minutos ambos cuestan $67.000.",
+ tr:"La opción de 250 minutos resulta de dividir 20.000 entre 80, usando solo la tarifa de A. La de 200 divide entre 100, un promedio informal de las dos tarifas. El ítem exige plantear la igualdad, no operar con números sueltos."},
+
+{id:"GE-01",c:"I",nv:4,tema:"Geométrico · razón de semejanza",
+ e:"<p>Un estudio de arquitectura construye la maqueta de una vivienda usando una escala de 1:50. En la vivienda real, el piso de la sala tiene un área de 2,5 m².</p>",
+ q:"<p>¿Cuál es el área que ocupa el piso de la sala en la maqueta?</p>",
+ o:["0,05 cm²","10 cm²","50 cm²","500 cm²"], k:1,
+ x:"En figuras semejantes, si las longitudes están en razón 1:50, las <b>áreas</b> están en razón 1:50² = 1:2.500. Como 2,5 m² = 25.000 cm², el área en la maqueta es 25.000 ÷ 2.500 = <b>10 cm²</b>.",
+ tr:"El error clásico es dividir el área entre 50 en vez de entre 50², lo que da 500 cm². Si fuera así, la maqueta tendría media hoja carta de sala. Estimar el orden de magnitud descarta esa opción de inmediato."},
+
+{id:"AL-03",c:"A",nv:4,tema:"Aleatorio · lectura crítica de gráficas",
+ e:"<p>Una empresa publica la siguiente gráfica en su informe anual para mostrar la evolución de la satisfacción de sus clientes.</p>",
+ f:SVG('0 0 460 300',
+   '<line x1="70" y1="30" x2="70" y2="250" stroke="#12131A" stroke-width="1.6"/><line x1="70" y1="250" x2="420" y2="250" stroke="#12131A" stroke-width="1.6"/>'+
+   [[60,250],[62,208],[64,166],[66,124],[68,82],[70,40]].map(v=>'<line x1="64" y1="'+v[1]+'" x2="70" y2="'+v[1]+'" stroke="#12131A"/><text x="58" y="'+(v[1]+4)+'" font-size="11" text-anchor="end">'+v[0]+'</text>').join('')+
+   '<rect x="100" y="208" width="62" height="42" fill="#72207E"/><rect x="200" y="145" width="62" height="105" fill="#72207E"/><rect x="300" y="82" width="62" height="168" fill="#72207E"/>'+
+   '<text x="131" y="268" font-size="12" text-anchor="middle">2021</text><text x="231" y="268" font-size="12" text-anchor="middle">2022</text><text x="331" y="268" font-size="12" text-anchor="middle">2023</text>'+
+   '<text x="131" y="200" font-size="12" font-weight="700" text-anchor="middle">62 %</text><text x="231" y="137" font-size="12" font-weight="700" text-anchor="middle">65 %</text><text x="331" y="74" font-size="12" font-weight="700" text-anchor="middle">68 %</text>'+
+   '<text x="30" y="24" font-size="11" font-weight="600">Satisfacción (%)</text>'),
+ pie:"Gráfica. Satisfacción de clientes 2021-2023",
+ q:"<p>En el informe, la empresa concluye: «La satisfacción se ha disparado: en 2023 es cuatro veces la de 2021». ¿Cómo debe evaluarse esta conclusión?</p>",
+ o:["Es válida, porque la barra de 2023 es aproximadamente cuatro veces más alta que la de 2021.",
+    "Es válida, porque el crecimiento de 62 % a 68 % es sostenido en los tres años.",
+    "No es válida, porque el eje vertical no inicia en cero y eso exagera visualmente una diferencia real de 6 puntos porcentuales.",
+    "No es válida, porque para comparar porcentajes de años distintos se requiere que la cantidad de clientes encuestados sea la misma."], k:2,
+ x:"El eje vertical arranca en 60 %, no en 0. Por eso la barra de 2023 se ve casi cuatro veces más alta, cuando la diferencia real es de <b>6 puntos porcentuales</b> (un aumento relativo cercano al 9,7 %). La distorsión está en la escala, no en los datos.",
+ tr:"La alternativa que valida la conclusión apoyándose en la altura de las barras es la más potente: el ítem evalúa justamente la capacidad de no dejarse guiar por la impresión visual."},
+
+{id:"NU-02",c:"F",nv:4,tema:"Numérico · variaciones porcentuales sucesivas",
+ e:"<p>El precio de un electrodoméstico aumentó un 30 % en enero. En julio, el almacén anunció un descuento del 30 % sobre el precio vigente en ese momento.</p>",
+ q:"<p>Respecto al precio que tenía antes del aumento de enero, el precio final después del descuento de julio es</p>",
+ o:["igual, porque el aumento y el descuento son del mismo porcentaje.","un 9 % menor.","un 9 % mayor.","un 30 % menor."], k:1,
+ x:"Los porcentajes sucesivos se multiplican: 1,30 × 0,70 = 0,91. El precio final equivale al 91 % del original, es decir, <b>un 9 % menor</b>, porque el descuento se aplica sobre una base mayor que la inicial.",
+ tr:"Suponer que +30 % y −30 % se cancelan es el error casi universal en este ítem. Verifíquelo con un valor concreto: $1.000.000 → $1.300.000 → $910.000."},
+
+{id:"VA-02",c:"I",nv:3,tema:"Variacional · gráfica distancia-tiempo",
+ e:"<p>La gráfica describe el recorrido de un vehículo de reparto durante cinco horas.</p>",
+ f:SVG('0 0 540 330',
+   '<line x1="70" y1="30" x2="70" y2="280" stroke="#12131A" stroke-width="1.6"/><line x1="70" y1="280" x2="500" y2="280" stroke="#12131A" stroke-width="1.6"/>'+
+   [0,60,120,180,240].map(v=>'<line x1="64" y1="'+(280-v)+'" x2="70" y2="'+(280-v)+'" stroke="#12131A"/><text x="58" y="'+(284-v)+'" font-size="11" text-anchor="end">'+v+'</text><line x1="70" y1="'+(280-v)+'" x2="480" y2="'+(280-v)+'" stroke="#D8D2C6" stroke-dasharray="3 3"/>').join('')+
+   [0,1,2,3,4,5].map(h=>'<text x="'+(70+h*80)+'" y="300" font-size="11" text-anchor="middle">'+h+'</text>').join('')+
+   '<polyline points="70,280 230,190 310,190 470,70" fill="none" stroke="#72207E" stroke-width="2.6"/>'+
+   '<circle cx="70" cy="280" r="4" fill="#72207E"/><circle cx="230" cy="190" r="4" fill="#72207E"/><circle cx="310" cy="190" r="4" fill="#72207E"/><circle cx="470" cy="70" r="4" fill="#72207E"/>'+
+   '<text x="240" y="182" font-size="11" font-weight="600">90 km</text><text x="430" y="62" font-size="11" font-weight="600">210 km</text>'+
+   '<text x="20" y="24" font-size="11" font-weight="600">Distancia (km)</text><text x="285" y="320" font-size="11" font-weight="600" text-anchor="middle">Tiempo (horas)</text>'),
+ pie:"Gráfica. Distancia recorrida en función del tiempo",
+ q:"<p>¿Cuál fue la velocidad media del vehículo durante todo el recorrido?</p>",
+ o:["42 km/h","45 km/h","52,5 km/h","60 km/h"], k:0,
+ x:"La velocidad media es la distancia total sobre el tiempo total: 210 km ÷ 5 h = <b>42 km/h</b>. El tramo horizontal corresponde a una detención, pero ese tiempo sí forma parte del recorrido.",
+ tr:"La opción 52,5 excluye la hora de detención (210 ÷ 4): está diseñada para quien interpreta la pausa como tiempo que no cuenta. Las de 45 y 60 son las velocidades de tramos individuales, que no pueden promediarse porque duran tiempos distintos."},
+
+{id:"AL-04",c:"F",nv:3,tema:"Aleatorio · principio multiplicativo",
+ e:"<p>El sistema de seguridad de un laboratorio exige una clave de cuatro caracteres: los dos primeros son letras <b>distintas entre sí</b> del conjunto {A, B, C, D, E}; los dos últimos son dígitos <b>distintos entre sí</b> del conjunto {0, 1, 2, …, 9}.</p>",
+ q:"<p>¿Cuántas claves diferentes se pueden formar?</p>",
+ o:["900","1.800","2.500","10.000"], k:1,
+ x:"Primera letra: 5 opciones. Segunda letra: 4, porque no puede repetirse. Primer dígito: 10. Segundo dígito: 9. Por el principio multiplicativo: 5 × 4 × 10 × 9 = <b>1.800</b>.",
+ tr:"La opción 2.500 (5 × 5 × 10 × 10) ignora la restricción de no repetición. Detectar cuándo una restricción reduce las opciones disponibles en el paso siguiente es el núcleo del ítem."},
+
+{id:"GE-02",c:"A",nv:4,tema:"Geométrico · escala y volumen",
+ e:"<p>Un tanque cilíndrico de radio <i>r</i> y altura <i>h</i> será reemplazado por otro cilíndrico cuyo radio es el doble y cuya altura es la mitad del original.</p>",
+ q:"<p>Un operario afirma: «Los dos tanques tienen la misma capacidad, porque lo que se ganó en radio se perdió en altura». ¿Es correcta la afirmación?</p>",
+ o:["Sí, porque duplicar una dimensión y reducir la otra a la mitad deja el producto sin alterar.",
+    "Sí, porque el volumen del cilindro depende del producto entre el radio y la altura.",
+    "No, porque el radio interviene elevado al cuadrado: el nuevo tanque tiene el doble de capacidad.",
+    "No, porque el radio interviene elevado al cuadrado: el nuevo tanque tiene la mitad de la capacidad."], k:2,
+ x:"El volumen es V = π<i>r</i>²<i>h</i>. Para el nuevo tanque: π(2<i>r</i>)²(<i>h</i>/2) = π · 4<i>r</i>² · <i>h</i>/2 = <b>2π<i>r</i>²<i>h</i></b>. La capacidad se duplica.",
+ tr:"Las dos alternativas afirmativas tratan el radio como factor lineal. La que reconoce el exponente pero concluye que la capacidad se reduce a la mitad invierte el efecto. El ítem discrimina entre memorizar fórmulas e interpretarlas."},
+
+{id:"NU-03",c:"F",nv:4,tema:"Numérico · mezclas y concentraciones",
+ e:"<p>Un laboratorio dispone de 300 mL de una solución con una concentración del 10 % de un reactivo. Para un ensayo necesita obtener una solución al 30 %, y para lograrlo agregará cierta cantidad de una solución del mismo reactivo al 50 %.</p>",
+ q:"<p>¿Cuántos mililitros de la solución al 50 % debe agregar?</p>",
+ o:["150 mL","200 mL","300 mL","600 mL"], k:2,
+ x:"La cantidad de reactivo se conserva: 0,10(300) + 0,50<i>x</i> = 0,30(300 + <i>x</i>), es decir 30 + 0,5<i>x</i> = 90 + 0,3<i>x</i>, de donde <i>x</i> = <b>300 mL</b>. Comprobación: 180 mL de reactivo en 600 mL de solución es 30 %.",
+ tr:"La opción de 150 mL supone que como el 30 % está a mitad de camino entre 10 % y 50 %, basta con la mitad del volumen. La ubicación intermedia sí es correcta, pero implica <b>volúmenes iguales</b>."},
+
+{id:"AL-05",c:"I",nv:3,tema:"Aleatorio · frecuencias acumuladas",
+ e:"<p>La tabla presenta la distribución de los ingresos mensuales, en millones de pesos, de 120 hogares de un barrio.</p>",
+ f:'<table><tr><th>Ingreso (millones)</th><th>Número de hogares</th></tr><tr><td>[0 ; 2)</td><td>15</td></tr><tr><td>[2 ; 4)</td><td>33</td></tr><tr><td>[4 ; 6)</td><td>42</td></tr><tr><td>[6 ; 8)</td><td>21</td></tr><tr><td>[8 ; 10)</td><td>9</td></tr></table>',
+ pie:"Tabla. Distribución de ingresos",
+ q:"<p>¿En cuál intervalo se encuentra el ingreso mediano de los hogares del barrio?</p>",
+ o:["[2 ; 4)","[4 ; 6)","[6 ; 8)","No se puede determinar, porque la tabla no muestra los ingresos individuales."], k:1,
+ x:"Las frecuencias acumuladas son 15, 48, 90, 111 y 120. La mediana ocupa la posición 60 al ordenar los 120 datos: hasta el segundo intervalo van 48 hogares y hasta el tercero ya van 90, así que cae en <b>[4 ; 6)</b>.",
+ tr:"La alternativa que niega la posibilidad de responder confunde «no conocer el valor exacto» con «no poder ubicar el intervalo»: una tabla agrupada sí permite lo segundo."},
+
+{id:"VA-03",c:"A",nv:4,tema:"Variacional · interpretación de parámetros",
+ e:"<p>El costo total, en pesos, de producir <i>x</i> unidades de un artículo está dado por</p><p style='text-align:center;font-family:var(--mono);font-size:16px'>C(<i>x</i>) = 4.500<i>x</i> + 380.000</p>",
+ q:"<p>¿Cuál de las siguientes interpretaciones de los valores 4.500 y 380.000 es correcta?</p>",
+ o:["4.500 es el costo promedio de cada unidad producida y 380.000 es el costo de la primera unidad.",
+    "4.500 es el costo adicional de producir una unidad más y 380.000 es el costo que se asume aunque no se produzca ninguna unidad.",
+    "4.500 es el número máximo de unidades que se pueden producir y 380.000 es el presupuesto disponible.",
+    "4.500 es el costo total por unidad cuando se producen muchas unidades y 380.000 es la ganancia fija de la fábrica."], k:1,
+ x:"En un modelo lineal, la pendiente es la <b>variación del costo por unidad adicional</b> (costo marginal) y el término independiente es el costo cuando <i>x</i> = 0, es decir, el <b>costo fijo</b>.",
+ tr:"La alternativa del costo promedio confunde marginal con promedio: el promedio es C(<i>x</i>)/<i>x</i> = 4.500 + 380.000/<i>x</i>, que cambia según la producción y nunca vale exactamente 4.500."},
+
+{id:"GE-03",c:"F",nv:3,tema:"Geométrico · Pitágoras y perímetro",
+ e:"<p>Un terreno tiene la forma de la figura: un rectángulo <i>ABCD</i> unido a un triángulo rectángulo <i>BEC</i>, con el ángulo recto en <i>B</i>. El propietario desea cercar todo el contorno.</p>",
+ f:SVG('0 0 460 300',
+   '<polygon points="40,230 388,230 280,86 40,86" fill="#EAE5DA" stroke="#12131A" stroke-width="2"/>'+
+   '<line x1="280" y1="230" x2="280" y2="86" stroke="#12131A" stroke-width="1.2" stroke-dasharray="5 4"/>'+
+   '<rect x="268" y="218" width="12" height="12" fill="none" stroke="#12131A"/>'+
+   '<text x="34" y="242" font-size="13" font-weight="700">A</text><text x="276" y="248" font-size="13" font-weight="700">B</text>'+
+   '<text x="386" y="248" font-size="13" font-weight="700">E</text><text x="286" y="80" font-size="13" font-weight="700">C</text><text x="32" y="80" font-size="13" font-weight="700">D</text>'+
+   '<text x="160" y="252" font-size="12" font-weight="600" text-anchor="middle">20 m</text>'+
+   '<text x="334" y="252" font-size="12" font-weight="600" text-anchor="middle">9 m</text>'+
+   '<text x="26" y="160" font-size="12" font-weight="600" text-anchor="middle" transform="rotate(-90 26,160)">12 m</text>'+
+   '<text x="160" y="78" font-size="12" font-weight="600" text-anchor="middle">20 m</text>'+
+   '<text x="300" y="160" font-size="12" font-weight="600" fill="#6C6B75">12 m</text>'),
+ pie:"Figura. Forma del terreno",
+ q:"<p>Si el metro lineal de cerca cuesta $18.000, ¿cuál es el costo total de cercar el contorno del terreno?</p>",
+ o:["$1.152.000","$1.368.000","$1.440.000","$5.292.000"], k:1,
+ x:"El lado <i>CE</i> es la hipotenusa de catetos 9 m y 12 m: √(81 + 144) = 15 m. El contorno mide (20 + 9) + 15 + 20 + 12 = 76 m. Costo: 76 × 18.000 = <b>$1.368.000</b>.",
+ tr:"La opción de $5.292.000 multiplica el precio por el <b>área</b> (294 m²): confundir perímetro con área es el error de mayor impacto en este componente. La de $1.152.000 corresponde a 64 m, omitiendo la hipotenusa."},
+
+{id:"AL-06",c:"I",nv:3,tema:"Aleatorio · probabilidad de la unión",
+ e:"<p>Se encuestó a 200 personas sobre el uso de una aplicación de transporte y los resultados se organizaron según el grupo de edad.</p>",
+ f:'<table><tr><th>Grupo</th><th>Usa la aplicación</th><th>No usa la aplicación</th><th>Total</th></tr><tr><td>Jóvenes</td><td>70</td><td>30</td><td>100</td></tr><tr><td>Adultos</td><td>50</td><td>50</td><td>100</td></tr><tr><th>Total</th><th>120</th><th>80</th><th>200</th></tr></table>',
+ pie:"Tabla. Uso de la aplicación por grupo de edad",
+ q:"<p>Si se selecciona al azar una de las 200 personas encuestadas, ¿cuál es la probabilidad de que sea joven <b>o</b> use la aplicación?</p>",
+ o:["0,35","0,60","0,75","1,10"], k:2,
+ x:"P(joven ∪ usa) = 100/200 + 120/200 − 70/200 = 150/200 = <b>0,75</b>. Conteo directo: 100 jóvenes + 50 adultos que usan la aplicación = 150 personas.",
+ tr:"El valor 1,10 suma las probabilidades sin restar la intersección; que el resultado supere 1 es la señal de alarma que el estudiante debe reconocer de inmediato."},
+
+{id:"VA-04",c:"F",nv:4,tema:"Variacional · generalización de un patrón",
+ e:"<p>Con baldosas cuadradas se construye la secuencia de figuras que se muestra a continuación.</p>",
+ f:SVG('0 0 520 170',
+   (function(){var s='',x0=[30,150,310];[1,2,3].forEach(function(n,k){var x=x0[k];
+     s+='<rect x="'+x+'" y="112" width="26" height="26" fill="#F26B21" stroke="#12131A"/>';
+     for(var c=0;c<n;c++){for(var f=0;f<3;f++){s+='<rect x="'+(x+28+c*28)+'" y="'+(58+f*27)+'" width="26" height="26" fill="#EAE5DA" stroke="#12131A"/>';}}
+     s+='<text x="'+(x+30)+'" y="160" font-size="12" font-weight="700">Figura '+(k+1)+'</text>';
+     s+='<text x="'+(x+30)+'" y="46" font-size="11" fill="#6C6B75">'+(3*(k+1)+1)+' baldosas</text>';});return s;})()),
+ pie:"Figura. Secuencia de construcción",
+ q:"<p>Si el patrón continúa de la misma forma, ¿cuántas baldosas se necesitan para construir la figura 50?</p>",
+ o:["150","151","154","200"], k:1,
+ x:"Cada figura tiene 3 baldosas por cada número de orden más una fija a la izquierda: <i>a<sub>n</sub></i> = 3<i>n</i> + 1, coherente con 4, 7 y 10. Para <i>n</i> = 50: <b>151</b>.",
+ tr:"La opción 150 aplica 3<i>n</i> y olvida la baldosa fija: es el error al generalizar solo desde la diferencia constante. La de 200 trata un patrón aditivo como si fuera proporcional."},
+
+{id:"AL-07",c:"A",nv:4,tema:"Aleatorio · calidad del muestreo",
+ e:"<p>Dos equipos estiman el porcentaje de habitantes de un país que apoya una reforma:</p><p style='margin-left:16px'>· <b>Estudio A:</b> encuesta a 400 personas seleccionadas mediante muestreo aleatorio en todas las regiones.<br>· <b>Estudio B:</b> recoge 5.000 respuestas de personas que ingresaron voluntariamente a una encuesta publicada en un portal de noticias.</p>",
+ q:"<p>¿Cuál de los dos estudios ofrece una estimación más confiable, y por qué?</p>",
+ o:["El estudio B, porque un tamaño de muestra doce veces mayor reduce el error de estimación.",
+    "El estudio A, porque la selección aleatoria hace que la muestra sea representativa, mientras que en B las personas se autoseleccionan y eso introduce sesgo.",
+    "Los dos son igualmente confiables, porque ambos superan las 300 respuestas, tamaño mínimo aceptado en estadística.",
+    "El estudio B, porque al ser respondido de forma voluntaria recoge opiniones más sinceras."], k:1,
+ x:"Un tamaño grande no corrige un muestreo sesgado; solo estima con más precisión un valor equivocado. En el estudio B operan dos filtros (visitar el portal y decidir participar) que no representan a la población.",
+ tr:"La creencia de que «más personas es siempre más confiable» es la más extendida sobre encuestas. La alternativa del umbral de 300 respuestas inventa un criterio que no existe como garantía de validez."},
+
+{id:"NU-04",c:"F",nv:3,tema:"Numérico · interés compuesto",
+ e:"<p>Una persona invierte $2.000.000 en un fondo que reconoce un interés del 10 % anual, calculado sobre el saldo acumulado al final de cada año.</p>",
+ q:"<p>¿Cuál será el saldo al cabo de tres años, si no realiza retiros ni aportes adicionales?</p>",
+ o:["$2.420.000","$2.600.000","$2.662.000","$6.000.000"], k:2,
+ x:"El saldo se multiplica por 1,10 cada año: $2.200.000 → $2.420.000 → <b>$2.662.000</b>. Equivalente: 2.000.000 × 1,1³.",
+ tr:"La opción $2.600.000 aplica interés simple (10 % del capital inicial tres veces): esa es exactamente la distinción conceptual que el ítem evalúa. La de $2.420.000 se detiene en el segundo año."},
+
+{id:"GE-04",c:"A",nv:4,tema:"Geométrico · razón de semejanza invertida",
+ e:"<p>Para estimar la altura de un árbol, una estudiante mide, a la misma hora, la sombra del árbol y la de una persona.</p><p style='margin-left:16px'>· Altura de la persona: 1,6 m · Sombra de la persona: 2 m · Sombra del árbol: 15 m</p><p>Propone este procedimiento:</p><p><b>Paso 1.</b> Dividir 2 entre 1,6, obteniendo 1,25.<br><b>Paso 2.</b> Multiplicar 15 por 1,25, obteniendo 18,75 m.</p>",
+ q:"<p>¿El procedimiento es correcto? Si no lo es, ¿cómo se corrige?</p>",
+ o:["Es correcto, porque establece la proporción entre las sombras y las alturas.",
+    "No es correcto; en el paso 1 se debe dividir 1,6 entre 2, obteniendo 0,8, para luego multiplicar 15 por 0,8.",
+    "No es correcto; en el paso 2 se debe dividir 15 entre 1,25 en lugar de multiplicar.",
+    "No es correcto; se debe sumar la altura de la persona al resultado del paso 2."], k:1,
+ x:"La razón constante entre objetos y sus sombras a la misma hora es altura ÷ sombra = 1,6 ÷ 2 = 0,8. La altura del árbol es 15 × 0,8 = <b>12 m</b>. El procedimiento propuesto invierte la razón y sobreestima.",
+ tr:"La alternativa que propone dividir 15 entre 1,25 llega al resultado correcto (12 m) pero atribuye el error al paso equivocado: el paso 1 ya construyó una razón invertida. El ítem exige identificar <b>dónde</b> se origina el error."},
+
+{id:"VA-05",c:"I",nv:4,tema:"Variacional · simetría de un modelo cuadrático",
+ e:"<p>Un objeto es lanzado verticalmente hacia arriba. La tabla registra su altura en función del tiempo transcurrido.</p>",
+ f:'<table><tr><th>Tiempo (s)</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><th>Altura (m)</th><td>0</td><td>25</td><td>40</td><td>45</td><td>40</td><td>25</td></tr></table>',
+ pie:"Tabla. Altura en función del tiempo",
+ q:"<p>De acuerdo con el comportamiento registrado, ¿cuál será la altura del objeto a los 6 segundos?</p>",
+ o:["0 m","15 m","25 m","No se puede establecer, porque la tabla no registra ese instante."], k:0,
+ x:"Los valores son simétricos respecto a <i>t</i> = 3 s, donde se alcanza el máximo: h(2) = h(4) y h(1) = h(5). Por la misma simetría, h(6) = h(0) = <b>0 m</b>: el objeto regresa al punto de lanzamiento. El modelo es h = −5<i>t</i>² + 30<i>t</i>.",
+ tr:"La alternativa que renuncia a responder es la de mayor atracción, pese a que el patrón está completamente determinado. Reconocer la simetría de una parábola desde una tabla es evidencia típica de nivel 4."},
+
+{id:"AL-08",c:"F",nv:4,tema:"Aleatorio · extracciones sin reposición",
+ e:"<p>Una urna contiene 5 balotas rojas y 3 azules, idénticas salvo por el color. Se extraen dos balotas, una tras otra, <b>sin reponer</b> la primera.</p>",
+ q:"<p>¿Cuál es la probabilidad de que las dos balotas extraídas sean rojas?</p>",
+ o:[FR(5,14),FR(25,64),FR(5,8),FR(1,2)], k:0,
+ x:"P(primera roja) = 5/8. Tras retirar una roja quedan 4 rojas entre 7 balotas: P(segunda roja | primera roja) = 4/7. Entonces P = (5/8)(4/7) = 20/56 = <b>5/14</b>.",
+ tr:"El valor 25/64 corresponde a la extracción <b>con</b> reposición (5/8 × 5/8): es exactamente el error que el ítem busca detectar."},
+
+{id:"NU-05",c:"A",nv:3,tema:"Numérico · proporcionalidad compuesta",
+ e:"<p>En una planta, 4 máquinas producen 600 unidades en 5 horas de operación, trabajando todas al mismo ritmo.</p>",
+ q:"<p>Un supervisor afirma: «Si duplicamos las máquinas y duplicamos las horas, produciremos 1.200 unidades». ¿Es correcta la afirmación?</p>",
+ o:["Sí, porque al duplicar dos factores la producción también se duplica.",
+    "Sí, porque la producción depende únicamente del número de máquinas.",
+    "No, porque la producción se cuadruplica: 8 máquinas en 10 horas producen 2.400 unidades.",
+    "No, porque se necesita conocer el rendimiento individual de cada máquina, dato que no se proporciona."], k:2,
+ x:"La producción es proporcional al número de máquinas <b>y</b> al tiempo: al duplicar ambos, se multiplica por 4. Cada máquina produce 600 ÷ (4 × 5) = 30 unidades por hora, y 8 máquinas durante 10 horas producen <b>2.400 unidades</b>.",
+ tr:"La primera alternativa trata la proporcionalidad compuesta como si fuera aditiva. La que reclama datos faltantes es falsa: el rendimiento individual se deduce de los datos, como muestra el desarrollo."},
+
+{id:"GE-05",c:"I",nv:3,tema:"Geométrico · distancia en el plano",
+ e:"<p>En el plano de un parque, cada unidad de la cuadrícula representa 20 metros en la realidad. La entrada principal está en <i>A</i> y el mirador en <i>B</i>.</p>",
+ f:SVG('0 0 400 350',
+   (function(){var s='';for(var i=0;i<=12;i++){s+='<line x1="'+(50+i*24)+'" y1="50" x2="'+(50+i*24)+'" y2="338" stroke="#D8D2C6"/>';}
+   for(var j=0;j<=12;j++){s+='<line x1="50" y1="'+(50+j*24)+'" x2="338" y2="'+(50+j*24)+'" stroke="#D8D2C6"/>';}
+   s+='<line x1="50" y1="338" x2="360" y2="338" stroke="#12131A" stroke-width="1.6"/><line x1="50" y1="30" x2="50" y2="338" stroke="#12131A" stroke-width="1.6"/>';
+   for(var k=2;k<=12;k+=2){s+='<text x="'+(50+k*24)+'" y="352" font-size="10" text-anchor="middle">'+k+'</text><text x="42" y="'+(342-k*24)+'" font-size="10" text-anchor="end">'+k+'</text>';}
+   s+='<line x1="98" y1="266" x2="290" y2="122" stroke="#72207E" stroke-width="2.4"/>';
+   s+='<line x1="98" y1="266" x2="290" y2="266" stroke="#F26B21" stroke-width="1.4" stroke-dasharray="5 4"/><line x1="290" y1="266" x2="290" y2="122" stroke="#F26B21" stroke-width="1.4" stroke-dasharray="5 4"/>';
+   s+='<circle cx="98" cy="266" r="5" fill="#12131A"/><text x="76" y="286" font-size="13" font-weight="700">A(2, 3)</text>';
+   s+='<circle cx="290" cy="122" r="5" fill="#12131A"/><text x="252" y="112" font-size="13" font-weight="700">B(10, 9)</text>';return s;})()),
+ pie:"Plano. Ubicación de la entrada y el mirador",
+ q:"<p>¿Cuál es la distancia real, en línea recta, entre la entrada principal y el mirador?</p>",
+ o:["10 m","100 m","200 m","280 m"], k:2,
+ x:"Diferencia horizontal 8 y vertical 6: la distancia es √(64 + 36) = 10 unidades. Como cada unidad son 20 m, la distancia real es <b>200 m</b>.",
+ tr:"El valor 280 m suma los catetos (14 unidades) en lugar de aplicar Pitágoras: corresponde a caminar por los bordes, no en línea recta. El valor 10 m olvida convertir con la escala."},
+
+{id:"VA-06",c:"F",nv:3,tema:"Variacional · sistema de dos ecuaciones",
+ e:"<p>En la taquilla de un museo, un grupo compró 3 entradas de adulto y 2 infantiles y pagó $96.000. Otro grupo compró 2 entradas de adulto y 4 infantiles y pagó $104.000.</p>",
+ q:"<p>¿Cuál es el valor de una entrada infantil?</p>",
+ o:["$12.000","$15.000","$18.000","$22.000"], k:1,
+ x:"Con 3<i>a</i> + 2<i>i</i> = 96.000 y 2<i>a</i> + 4<i>i</i> = 104.000: multiplicando la primera por 2 y restando la segunda se obtiene 4<i>a</i> = 88.000, luego <i>a</i> = 22.000 y <i>i</i> = <b>$15.000</b>.",
+ tr:"El valor $22.000 es la entrada de adulto: responder con la variable equivocada es el error más frecuente en sistemas, y por eso siempre aparece entre las opciones."},
+
+{id:"AL-09",c:"A",nv:4,tema:"Aleatorio · asociación y causalidad",
+ e:"<p>Un estudio recopiló datos de 300 municipios y encontró que aquellos con mayor número de bibliotecas públicas registran, en promedio, mayores ingresos por habitante. La asociación resultó fuerte y positiva.</p>",
+ q:"<p>El equipo concluye: «Construir bibliotecas eleva el ingreso de los habitantes». ¿Cómo debe evaluarse esta conclusión?</p>",
+ o:["Es válida, porque la asociación es fuerte y se obtuvo con una muestra amplia de 300 municipios.",
+    "Es válida, porque una asociación positiva indica que la primera variable produce cambios en la segunda.",
+    "No es válida, porque una asociación no establece por sí sola causa y efecto: el tamaño o el presupuesto del municipio podría explicar simultáneamente ambas variables.",
+    "No es válida, porque con 300 municipios la muestra resulta insuficiente para afirmar cualquier relación."], k:2,
+ x:"Una asociación puede originarse en causalidad directa, causalidad inversa o una <b>variable de confusión</b>. Municipios más grandes tienden a tener a la vez más bibliotecas y mayores ingresos, sin que una cosa cause la otra.",
+ tr:"La alternativa que rechaza la conclusión por el tamaño de la muestra acierta en el veredicto pero falla en la razón: el problema es el diseño observacional, no el número de municipios."},
+
+/* ---------- ÍTEMS NUEVOS ---------- */
+
+{id:"NU-06",c:"F",nv:3,tema:"Numérico · proporcionalidad compuesta",
+ e:"<p>Seis obreros, trabajando todos al mismo ritmo, construyen 120 metros de muro en 8 días.</p>",
+ q:"<p>¿Cuántos días necesitan 4 obreros del mismo rendimiento para construir 100 metros de muro?</p>",
+ o:["8 días","10 días","12 días","15 días"], k:1,
+ x:"Rendimiento unitario: 120 ÷ (6 × 8) = 2,5 metros por obrero y por día. Con 4 obreros se avanzan 10 metros diarios, de modo que 100 metros requieren <b>10 días</b>.",
+ tr:"La opción de 12 días aplica solo la reducción de obreros (8 × 6/4) sin ajustar la longitud del muro. Reducir el problema al rendimiento por obrero y por día evita encadenar dos reglas de tres con riesgo de invertir alguna."},
+
+{id:"AL-10",c:"I",nv:4,tema:"Aleatorio · diagrama de cajas",
+ e:"<p>Los siguientes diagramas de cajas resumen los puntajes obtenidos por dos grupos de estudiantes en una misma prueba.</p>",
+ f:SVG('0 0 520 260',
+   '<line x1="60" y1="215" x2="480" y2="215" stroke="#12131A" stroke-width="1.5"/>'+
+   [0,20,40,60,80,100].map(v=>'<line x1="'+(60+4*v)+'" y1="215" x2="'+(60+4*v)+'" y2="221" stroke="#12131A"/><text x="'+(60+4*v)+'" y="238" font-size="11" text-anchor="middle">'+v+'</text>').join('')+
+   /* Grupo A */
+   '<line x1="140" y1="80" x2="200" y2="80" stroke="#12131A"/><line x1="300" y1="80" x2="380" y2="80" stroke="#12131A"/>'+
+   '<line x1="140" y1="62" x2="140" y2="98" stroke="#12131A" stroke-width="1.6"/><line x1="380" y1="62" x2="380" y2="98" stroke="#12131A" stroke-width="1.6"/>'+
+   '<rect x="200" y="58" width="100" height="44" fill="#EAE5DA" stroke="#12131A" stroke-width="1.6"/>'+
+   '<line x1="260" y1="58" x2="260" y2="102" stroke="#72207E" stroke-width="3"/>'+
+   '<text x="20" y="84" font-size="13" font-weight="700">Grupo A</text>'+
+   /* Grupo B */
+   '<line x1="180" y1="160" x2="240" y2="160" stroke="#12131A"/><line x1="280" y1="160" x2="340" y2="160" stroke="#12131A"/>'+
+   '<line x1="180" y1="142" x2="180" y2="178" stroke="#12131A" stroke-width="1.6"/><line x1="340" y1="142" x2="340" y2="178" stroke="#12131A" stroke-width="1.6"/>'+
+   '<rect x="240" y="138" width="40" height="44" fill="#EAE5DA" stroke="#12131A" stroke-width="1.6"/>'+
+   '<line x1="260" y1="138" x2="260" y2="182" stroke="#72207E" stroke-width="3"/>'+
+   '<text x="20" y="164" font-size="13" font-weight="700">Grupo B</text>'+
+   '<text x="270" y="254" font-size="11" font-weight="600" text-anchor="middle">Puntaje obtenido</text>'),
+ pie:"Gráfica. Distribución de puntajes por grupo",
+ q:"<p>¿Cuál de las siguientes afirmaciones se puede sostener a partir de los diagramas?</p>",
+ o:["El grupo A obtuvo mejores resultados, porque su puntaje máximo es más alto.",
+    "Los dos grupos tienen la misma mediana, pero los puntajes del grupo A están más dispersos.",
+    "El grupo B obtuvo mejores resultados, porque la mitad de sus datos se concentra en un rango más estrecho.",
+    "El grupo A tiene mayor mediana, porque su caja es más ancha que la del grupo B."], k:1,
+ x:"La línea interior de ambas cajas está en 50: la <b>mediana coincide</b>. El rango intercuartílico del grupo A es 60 − 35 = 25, frente a 55 − 45 = 10 en el grupo B, y su recorrido total también es mayor. El grupo A es más disperso, no mejor.",
+ tr:"La alternativa que declara mejor al grupo A por su máximo se apoya en un solo dato extremo. La que confunde el ancho de la caja con la mediana mezcla dos lecturas distintas: la caja informa dispersión y la línea interior informa posición central."},
+
+{id:"VA-07",c:"A",nv:3,tema:"Variacional · función definida por tramos",
+ e:"<p>Un parqueadero cobra $4.000 por las primeras dos horas y $1.500 por cada hora adicional <b>o fracción</b>.</p>",
+ q:"<p>Un usuario que permaneció 3 horas y media afirma que debe pagar $6.250, porque calculó $4.000 más una hora y media a razón de $1.500 la hora. ¿Es correcto su cálculo?</p>",
+ o:["Sí, porque después de las dos horas iniciales permaneció exactamente una hora y media.",
+    "No, porque la fracción se cobra como hora completa: debe pagar $4.000 más dos horas adicionales, es decir, $7.000.",
+    "No, porque las primeras dos horas también se cobran a $1.500 cada una, para un total de $7.250.",
+    "Sí, porque la tarifa por fracción es proporcional al tiempo efectivamente utilizado."], k:1,
+ x:"La expresión «o fracción» indica que cualquier parte de hora se cobra completa. Tras las dos primeras horas quedan 1,5 horas, que se facturan como <b>2 horas adicionales</b>: 4.000 + 2(1.500) = <b>$7.000</b>.",
+ tr:"El error central es tratar una función escalonada como si fuera lineal. Es el mismo modelo de los minutos de telefonía o de los cobros de bodegaje, y aparece con frecuencia en la prueba."},
+
+{id:"GE-06",c:"F",nv:4,tema:"Geométrico · área de región sombreada",
+ e:"<p>En un cuadrado de 10 cm de lado se trazan cuatro cuartos de circunferencia de radio 5 cm, uno con centro en cada vértice, como muestra la figura. La región sombreada es la parte del cuadrado que queda fuera de los cuatro sectores.</p>",
+ f:SVG('0 0 320 280',
+   '<rect x="60" y="30" width="200" height="200" fill="#EAE5DA" stroke="#12131A" stroke-width="1.8"/>'+
+   '<path d="M60,130 A100,100 0 0,1 160,30 L60,30 Z" fill="#fff" stroke="#12131A" stroke-width="1.4"/>'+
+   '<path d="M160,30 A100,100 0 0,1 260,130 L260,30 Z" fill="#fff" stroke="#12131A" stroke-width="1.4"/>'+
+   '<path d="M260,130 A100,100 0 0,1 160,230 L260,230 Z" fill="#fff" stroke="#12131A" stroke-width="1.4"/>'+
+   '<path d="M160,230 A100,100 0 0,1 60,130 L60,230 Z" fill="#fff" stroke="#12131A" stroke-width="1.4"/>'+
+   '<text x="160" y="255" font-size="12" font-weight="600" text-anchor="middle">10 cm</text>'+
+   '<line x1="60" y1="244" x2="260" y2="244" stroke="#12131A"/><line x1="60" y1="238" x2="60" y2="250" stroke="#12131A"/><line x1="260" y1="238" x2="260" y2="250" stroke="#12131A"/>'+
+   '<text x="160" y="140" font-size="12" font-weight="700" text-anchor="middle">Región sombreada</text>'),
+ pie:"Figura. Cuadrado con cuatro sectores circulares",
+ q:"<p>¿Cuál es el área de la región sombreada?</p>",
+ o:["(100 − 5π) cm²","(100 − 25π) cm²","(100 − 50π) cm²","(100 − 100π) cm²"], k:1,
+ x:"Los cuatro cuartos de circunferencia de radio 5 cm equivalen a <b>una circunferencia completa</b> de ese radio, cuya área es π(5)² = 25π cm². El área sombreada es 100 − 25π ≈ 21,5 cm².",
+ tr:"La opción (100 − 100π) daría un área negativa: verificar la razonabilidad del signo descarta esa alternativa sin calcular. La opción (100 − 5π) confunde el radio con el área del círculo."},
+
+{id:"AL-11",c:"A",nv:4,tema:"Aleatorio · media frente a mediana",
+ e:"<p>Una empresa tiene ocho empleados. Sus salarios mensuales, en millones de pesos, son: 1,2 · 1,2 · 1,2 · 1,2 · 1,2 · 1,5 · 1,5 · 20,0.</p>",
+ q:"<p>El gerente informa que «el salario promedio de la empresa es de 3,6 millones». ¿Qué medida describe mejor el salario típico de un empleado de esta empresa y por qué?</p>",
+ o:["El promedio, porque considera la información de todos los empleados sin excluir ninguno.",
+    "La mediana, que es de 1,2 millones, porque el salario extremadamente alto de un solo empleado desplaza el promedio hacia arriba.",
+    "El promedio, porque la mediana ignora la mitad de los datos y por eso pierde información.",
+    "La moda, que es de 20 millones, porque corresponde al salario de mayor valor registrado."], k:1,
+ x:"La media es sensible a valores atípicos: el salario de 20 millones eleva el promedio a 3,625, un valor que <b>ningún empleado percibe</b>. La mediana (promedio del cuarto y quinto dato ordenados) es 1,2 millones y describe mejor la situación típica.",
+ tr:"La alternativa que defiende el promedio por incluir todos los datos confunde exhaustividad con representatividad. La que llama moda al valor de 20 millones invierte la definición: la moda es el dato que más se repite, y aquí es 1,2."},
+
+{id:"VA-08",c:"I",nv:3,tema:"Variacional · modelo exponencial decreciente",
+ e:"<p>La tabla muestra el valor comercial de un vehículo, en millones de pesos, al final de cada año.</p>",
+ f:'<table><tr><th>Año</th><td>0</td><td>1</td><td>2</td></tr><tr><th>Valor (millones)</th><td>60</td><td>48</td><td>38,4</td></tr></table>',
+ pie:"Tabla. Valor comercial del vehículo",
+ q:"<p>¿Cuál expresión modela el valor <i>V</i> del vehículo, en millones de pesos, al cabo de <i>t</i> años?</p>",
+ o:["<i>V</i> = 60 − 12<i>t</i>","<i>V</i> = 60(0,8)<sup><i>t</i></sup>","<i>V</i> = 60(1,2)<sup><i>t</i></sup>","<i>V</i> = 60 − 0,8<i>t</i>"], k:1,
+ x:"Cada año el valor se multiplica por un mismo factor: 48 ÷ 60 = 0,8 y 38,4 ÷ 48 = 0,8. La razón es constante, no la diferencia, de modo que el modelo es <b><i>V</i> = 60(0,8)<sup><i>t</i></sup></b>, una depreciación del 20 % anual.",
+ tr:"El modelo lineal 60 − 12<i>t</i> ajusta el primer año (60 → 48) pero falla en el segundo, donde predice 36 en lugar de 38,4. Verificar el segundo dato, y no solo el primero, es lo que distingue un modelo lineal de uno exponencial."},
+
+{id:"NU-07",c:"F",nv:4,tema:"Numérico · porcentaje inverso",
+ e:"<p>Un almacén aplica un descuento del 15 % sobre el precio de lista de un artículo. Después del descuento, el artículo cuesta $102.000.</p>",
+ q:"<p>¿Cuál era el precio de lista del artículo antes del descuento?</p>",
+ o:["$117.300","$119.000","$120.000","$135.000"], k:2,
+ x:"El precio con descuento equivale al 85 % del precio de lista: 0,85<i>p</i> = 102.000, de donde <i>p</i> = 102.000 ÷ 0,85 = <b>$120.000</b>. Comprobación: el 15 % de 120.000 es 18.000, y 120.000 − 18.000 = 102.000.",
+ tr:"El valor $117.300 resulta de aumentar el 15 % sobre el precio ya rebajado (102.000 × 1,15): es el error de aplicar el porcentaje sobre la base equivocada, y por eso no devuelve el precio original."},
+
+{id:"GE-07",c:"A",nv:4,tema:"Geométrico · ángulos de un polígono regular",
+ e:"<p>Un estudiante afirma que diseñó una baldosa con forma de polígono regular cuyos ángulos interiores miden 100° cada uno.</p>",
+ q:"<p>¿Es posible que exista ese polígono regular?</p>",
+ o:["Sí, corresponde a un polígono regular de 5 lados.",
+    "Sí, corresponde a un polígono regular de 9 lados.",
+    "No, porque el ángulo interior de un polígono regular nunca puede ser menor que 108°.",
+    "No, porque de la condición se obtiene que el polígono tendría 4,5 lados, y el número de lados debe ser entero."], k:3,
+ x:"En un polígono regular de <i>n</i> lados, cada ángulo exterior mide 360°/<i>n</i> y el interior es 180° − 360°/<i>n</i>. Si el interior fuera 100°, entonces 360°/<i>n</i> = 80° y <i>n</i> = <b>4,5</b>, valor imposible para un número de lados.",
+ tr:"La alternativa que fija un mínimo de 108° generaliza mal: ese es el ángulo interior del pentágono, pero el cuadrado tiene 90° y el triángulo equilátero 60°, ambos menores. El argumento correcto no es el tamaño del ángulo sino la no integridad de <i>n</i>."},
+
+{id:"AL-12",c:"I",nv:4,tema:"Aleatorio · porcentaje sobre totales distintos",
+ e:"<p>La gráfica muestra la composición porcentual de las ventas de una tienda por línea de producto, y la tabla registra el total de unidades vendidas cada año.</p>",
+ f:SVG('0 0 500 300',
+   (function(){var s='',x=[80,220,360],y=[[45,35,20],[52,28,20],[40,30,30]],an=['2022','2023','2024'],col=['#72207E','#F26B21','#EAE5DA'];
+   for(var b=0;b<3;b++){var acc=40;
+     for(var c=0;c<3;c++){var h=y[b][c]*2;
+       s+='<rect x="'+x[b]+'" y="'+acc+'" width="76" height="'+h+'" fill="'+col[c]+'" stroke="#12131A"/>';
+       s+='<text x="'+(x[b]+38)+'" y="'+(acc+h/2+5)+'" font-size="12" font-weight="700" text-anchor="middle" fill="'+(c==2?'#12131A':'#fff')+'">'+y[b][c]+' %</text>';
+       acc+=h;}
+     s+='<text x="'+(x[b]+38)+'" y="262" font-size="13" font-weight="700" text-anchor="middle">'+an[b]+'</text>';}
+   s+='<rect x="60" y="278" width="12" height="12" fill="#72207E"/><text x="78" y="288" font-size="11">Línea A</text>';
+   s+='<rect x="160" y="278" width="12" height="12" fill="#F26B21"/><text x="178" y="288" font-size="11">Línea B</text>';
+   s+='<rect x="260" y="278" width="12" height="12" fill="#EAE5DA" stroke="#12131A"/><text x="278" y="288" font-size="11">Línea C</text>';
+   return s;})())+
+   '<div class="pie">Gráfica. Composición porcentual de las ventas</div>'+
+   '<div style="margin-top:12px"><table><tr><th>Año</th><td>2022</td><td>2023</td><td>2024</td></tr><tr><th>Unidades vendidas</th><td>800</td><td>700</td><td>1.000</td></tr></table></div>',
+ pie:"Tabla. Total de unidades vendidas",
+ q:"<p>¿En cuál año la Línea A vendió el mayor número de unidades?</p>",
+ o:["En 2022","En 2023","En 2024","En 2023 y 2024 vendió la misma cantidad"], k:2,
+ x:"El porcentaje debe aplicarse sobre el total de cada año: 2022 → 45 % de 800 = 360; 2023 → 52 % de 700 = 364; 2024 → 40 % de 1.000 = <b>400 unidades</b>. Aunque 2023 tiene el mayor porcentaje, 2024 tiene el mayor volumen.",
+ tr:"Responder 2023 es el error diseñado: comparar porcentajes calculados sobre bases distintas como si fueran cantidades absolutas. Es el mismo razonamiento defectuoso que aparece en comparaciones de tasas entre poblaciones de distinto tamaño."},
+
+{id:"AL-13",c:"F",nv:3,tema:"Aleatorio · evento complementario",
+ e:"<p>Se lanzan simultáneamente dos dados corrientes de seis caras, numeradas del 1 al 6.</p>",
+ q:"<p>¿Cuál es la probabilidad de obtener al menos un 5?</p>",
+ o:[FR(1,6),FR(10,36),FR(11,36),FR(1,3)], k:2,
+ x:"Es más corto pasar por el complemento: los casos sin ningún 5 son 5 × 5 = 25 de los 36 posibles. Entonces P(al menos un 5) = 1 − 25/36 = <b>11/36</b>.",
+ tr:"El valor 10/36 suma 5/36 y 5/36 (un 5 en el primer dado y un 5 en el segundo) sin advertir que el caso (5, 5) se contó dos veces y luego se descontó por completo. «Al menos uno» casi siempre se resuelve mejor por complemento."},
+
+{id:"NU-08",c:"A",nv:4,tema:"Numérico · validez de una simplificación",
+ e:"<p>Un estudiante simplifica la expresión</p><p style='text-align:center;font-family:var(--mono);font-size:16px'>(<i>x</i>² − 9) ÷ (<i>x</i> − 3)</p><p>y concluye que es igual a <i>x</i> + 3 <b>para todo valor de <i>x</i></b>.</p>",
+ q:"<p>¿Es correcta la conclusión del estudiante?</p>",
+ o:["Sí, porque al factorizar el numerador como (<i>x</i> − 3)(<i>x</i> + 3) el factor (<i>x</i> − 3) se cancela.",
+    "No, porque la factorización correcta del numerador es (<i>x</i> − 3)² y no puede simplificarse.",
+    "No, porque la igualdad solo vale para <i>x</i> ≠ 3: en <i>x</i> = 3 la expresión original no está definida.",
+    "Sí, porque ambas expresiones producen el mismo valor para cualquier número real que se reemplace."], k:2,
+ x:"La factorización y la cancelación son correctas, pero la expresión original tiene denominador <i>x</i> − 3, que se anula en <i>x</i> = 3. Allí la expresión inicial no existe, mientras que <i>x</i> + 3 sí toma el valor 6. La igualdad es válida <b>solo para <i>x</i> ≠ 3</b>.",
+ tr:"La primera alternativa describe correctamente el procedimiento algebraico y por eso es el distractor más fuerte: el error no está en la manipulación sino en el <b>dominio</b>. La segunda propone una factorización falsa, verificable al desarrollar (<i>x</i> − 3)² = <i>x</i>² − 6<i>x</i> + 9."},
+
+{id:"VA-09",c:"F",nv:3,tema:"Variacional · desigualdad en contexto",
+ e:"<p>Un ascensor de carga soporta como máximo 600 kg. Un operario que pesa 75 kg debe subir cajas idénticas de 25 kg cada una, acompañando la carga durante el trayecto.</p>",
+ q:"<p>¿Cuál es el número máximo de cajas que puede subir en un solo viaje?</p>",
+ o:["20 cajas","21 cajas","23 cajas","24 cajas"], k:1,
+ x:"Se plantea 75 + 25<i>c</i> ≤ 600, de donde 25<i>c</i> ≤ 525 y <i>c</i> ≤ 21. El máximo es de <b>21 cajas</b>, con las que se alcanzan exactamente 600 kg.",
+ tr:"La opción de 24 cajas olvida el peso del operario (600 ÷ 25). El ítem evalúa la traducción del enunciado a una desigualdad, no la división: leer que el operario también viaja es la clave."},
+
+{id:"GE-08",c:"I",nv:3,tema:"Geométrico · área superficial",
+ e:"<p>Una empresa fabrica cajas de cartón sin tapa superior, con forma de prisma rectangular de 40 cm de largo, 30 cm de ancho y 20 cm de alto.</p>",
+ q:"<p>¿Cuánto cartón se requiere para construir una caja, sin considerar solapas ni desperdicio?</p>",
+ o:["2.600 cm²","3.400 cm²","4.000 cm²","5.200 cm²"], k:1,
+ x:"Base: 40 × 30 = 1.200 cm². Caras de 40 × 20: dos, es decir 1.600 cm². Caras de 30 × 20: dos, es decir 1.200 cm². Sin tapa, el total es 1.200 + 1.600 + 1.200 = <b>3.400 cm²</b>.",
+ tr:"El valor 5.200 cm² corresponde al prisma <b>cerrado</b>, es decir, incluye la tapa que el enunciado excluye. Leer la restricción física del contexto antes de aplicar la fórmula es lo que distingue este ítem de un ejercicio de rutina."},
+
+{id:"AL-14",c:"A",nv:3,tema:"Aleatorio · margen de error",
+ e:"<p>Una encuestadora informa que el 40 % de los ciudadanos aprueba una medida, con un margen de error de 3 puntos porcentuales.</p>",
+ q:"<p>¿Cuál es la interpretación correcta de ese margen de error?</p>",
+ o:["Que el 3 % de las personas encuestadas respondió de forma equivocada.",
+    "Que la aprobación real se ubica, con alta confianza, entre el 37 % y el 43 %.",
+    "Que el resultado puede aumentar hasta el 43 % en la próxima medición, pero no disminuir.",
+    "Que la encuestadora se equivocó en el 3 % de los cálculos realizados."], k:1,
+ x:"El margen de error expresa la <b>imprecisión propia del muestreo</b>: al haber consultado una muestra y no a toda la población, el valor real se estima dentro del intervalo 40 % ± 3 %, es decir, entre <b>37 % y 43 %</b>.",
+ tr:"Las alternativas que hablan de respuestas o cálculos equivocados atribuyen el margen a errores humanos, cuando se trata de una propiedad estadística del muestreo. La que lo interpreta como pronóstico futuro confunde estimación con tendencia."},
+
+{id:"NU-09",c:"F",nv:3,tema:"Numérico · escalas y conversión",
+ e:"<p>En un mapa dibujado a escala 1:250.000, la distancia en línea recta entre dos ciudades es de 8 centímetros.</p>",
+ q:"<p>¿Cuál es la distancia real, en kilómetros, entre las dos ciudades?</p>",
+ o:["2 km","20 km","200 km","2.000 km"], k:1,
+ x:"Cada centímetro del mapa representa 250.000 cm reales, es decir, 2,5 km. Entonces 8 cm equivalen a 8 × 2,5 = <b>20 km</b>. Verificación: 8 × 250.000 = 2.000.000 cm = 20 km.",
+ tr:"Las opciones de 2 km y 200 km provienen de errores en el corrimiento de la coma al convertir centímetros a kilómetros (1 km = 100.000 cm). Convertir primero la escala a «cuántos km representa 1 cm» reduce el riesgo."},
+
+{id:"VA-10",c:"I",nv:4,tema:"Variacional · comparación de dos crecimientos",
+ e:"<p>Dos poblaciones de bacterias se miden cada hora, en miles de individuos.</p>",
+ f:'<table><tr><th>Hora</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>Población <i>f</i></th><td>10</td><td>20</td><td>30</td><td>40</td><td>50</td></tr><tr><th>Población <i>g</i></th><td>5</td><td>10</td><td>20</td><td>40</td><td>80</td></tr></table>',
+ pie:"Tabla. Poblaciones medidas cada hora",
+ q:"<p>¿En cuál instante la población <i>g</i> supera por primera vez a la población <i>f</i>?</p>",
+ o:["En la hora 2","En la hora 3","En la hora 4","Nunca la supera, porque parte de un valor menor"], k:2,
+ x:"En la hora 3 ambas poblaciones son iguales (40 mil), de modo que <i>g</i> aún no supera a <i>f</i>. En la hora 4, <i>g</i> alcanza 80 mil frente a 50 mil: es el primer instante en que la supera, en la <b>hora 4</b>.",
+ tr:"Responder «hora 3» confunde alcanzar con superar. La alternativa que niega el cruce ignora que un crecimiento multiplicativo (<i>g</i> se duplica) termina superando siempre a uno aditivo (<i>f</i> suma 10), sin importar el valor inicial."},
+
+{id:"GE-09",c:"A",nv:4,tema:"Geométrico · desigualdad triangular",
+ e:"<p>Un carpintero afirma que con tres listones de 5 cm, 7 cm y 13 cm puede armar un triángulo, uniéndolos por sus extremos.</p>",
+ q:"<p>¿Es posible construir ese triángulo?</p>",
+ o:["Sí, porque los tres listones tienen longitudes diferentes entre sí.",
+    "Sí, porque cualquier terna de segmentos permite formar un triángulo si se ajustan los ángulos.",
+    "No, porque 5 + 7 = 12 es menor que 13 y los dos lados menores no alcanzan a cerrar la figura.",
+    "No, porque para formar un triángulo las tres longitudes deben sumar un número par de centímetros."], k:2,
+ x:"La desigualdad triangular exige que la suma de dos lados cualesquiera supere al tercero. Aquí 5 + 7 = 12 < 13: los listones cortos, incluso alineados por completo, no llegan a unir los extremos del listón largo. <b>El triángulo no existe.</b>",
+ tr:"La alternativa que apela a «ajustar los ángulos» es la más tentadora, porque sugiere que siempre hay una configuración posible. La condición de paridad de la suma es una invención sin fundamento geométrico."},
+
+{id:"AL-15",c:"F",nv:4,tema:"Aleatorio · promedio de dos grupos",
+ e:"<p>En una prueba diagnóstica, un grupo de 20 estudiantes obtuvo un promedio de 3,5 y otro grupo de 30 estudiantes obtuvo un promedio de 4,0.</p>",
+ q:"<p>¿Cuál es el promedio de los 50 estudiantes en conjunto?</p>",
+ o:["3,75","3,80","3,90","4,00"], k:1,
+ x:"Se reconstruyen los totales: 20 × 3,5 = 70 y 30 × 4,0 = 120, que suman 190 puntos entre 50 estudiantes. El promedio conjunto es 190 ÷ 50 = <b>3,80</b>.",
+ tr:"El valor 3,75 promedia los dos promedios (3,5 + 4,0) ÷ 2, procedimiento válido únicamente si los grupos tuvieran el mismo tamaño. Como el grupo de mejor desempeño es más numeroso, el promedio conjunto se desplaza hacia él."},
+
+{id:"NU-10",c:"I",nv:3,tema:"Numérico · notación científica",
+ e:"<p>La población de un país es de aproximadamente 3,2 × 10<sup>7</sup> habitantes y la de una de sus ciudades es de 4,0 × 10<sup>6</sup> habitantes.</p>",
+ q:"<p>¿Aproximadamente cuántas veces es mayor la población del país que la de esa ciudad?</p>",
+ o:["0,8 veces","8 veces","80 veces","800 veces"], k:1,
+ x:"Se dividen los dos valores: (3,2 × 10<sup>7</sup>) ÷ (4,0 × 10<sup>6</sup>) = 0,8 × 10<sup>1</sup> = <b>8 veces</b>.",
+ tr:"La opción 0,8 se queda con el cociente de las mantisas y olvida ajustar la potencia de diez. Un control rápido: 32 millones frente a 4 millones son claramente 8 veces, no una fracción."},
+
+{id:"GE-10",c:"F",nv:3,tema:"Geométrico · volumen y caudal",
+ e:"<p>Una piscina rectangular mide 8 m de largo, 4 m de ancho y 1,5 m de profundidad. Se llena por completo con una manguera que suministra 200 litros por minuto. Recuerde que 1 m³ equivale a 1.000 litros.</p>",
+ q:"<p>¿Cuánto tiempo tarda en llenarse la piscina?</p>",
+ o:["2 horas","4 horas","8 horas","24 horas"], k:1,
+ x:"Volumen: 8 × 4 × 1,5 = 48 m³ = 48.000 litros. Tiempo: 48.000 ÷ 200 = 240 minutos = <b>4 horas</b>.",
+ tr:"La opción de 2 horas suele provenir de olvidar la profundidad o de convertir mal los metros cúbicos a litros. Conviene fijar primero el volumen en litros y solo después dividir por el caudal."},
+
+{id:"VA-11",c:"A",nv:4,tema:"Variacional · lectura de una razón de cambio",
+ e:"<p>Un tanque se vacía y la altura del agua, en centímetros, se registra cada minuto.</p>",
+ f:'<table><tr><th>Minuto</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>Altura (cm)</th><td>120</td><td>96</td><td>76,8</td><td>61,4</td><td>49,2</td></tr></table>',
+ pie:"Tabla. Altura del agua durante el vaciado",
+ q:"<p>Un estudiante afirma: «El tanque se vacía a razón constante de 24 cm por minuto, porque eso fue lo que bajó en el primer minuto». ¿Es correcta la afirmación?</p>",
+ o:["Sí, porque la primera diferencia registrada es de 24 cm y el vaciado de un tanque es siempre uniforme.",
+    "Sí, porque el promedio de las diferencias es cercano a 24 cm por minuto.",
+    "No, porque las diferencias disminuyen en cada minuto: lo que permanece constante es el porcentaje que se pierde, cercano al 20 %.",
+    "No, porque el tanque en realidad se vacía a razón constante de 17,7 cm por minuto, que es el promedio de las cuatro diferencias."], k:2,
+ x:"Las diferencias son 24; 19,2; 15,4 y 12,2 cm: no son constantes. En cambio, cada altura es 0,8 veces la anterior (96/120 = 0,8), de modo que lo constante es la <b>pérdida porcentual</b> del 20 % por minuto. El modelo es multiplicativo, no lineal.",
+ tr:"La alternativa que propone 17,7 cm por minuto reconoce que el primer dato no basta, pero mantiene el supuesto lineal e impone una razón constante que los datos no respaldan. Calcular al menos dos diferencias antes de afirmar linealidad es la rutina que este ítem entrena."}
+
+];
+/* Correcciones de homogeneidad de opciones sobre el banco avanzado.
+   Cada parche reescribe las cuatro opciones con estructura paralela y longitud
+   comparable, y reubica la clave. Los distractores conservan su origen: cada uno
+   sigue siendo el resultado de un procedimiento erróneo identificable. */
+const PARCHES={
+
+"AL-01":{o:["La línea B, porque su desviación de 3 g es menor que la de 4 g de la línea A.",
+            "La línea A, porque su desviación es el 0,8 % de su peso medio y en B es el 1,2 %.",
+            "La línea B, porque un peso medio de 250 g exige un control más estricto que uno de 500 g.",
+            "La línea A, porque la diferencia entre las dos desviaciones es menor que un gramo."],k:1},
+
+"NU-02":{o:["Igual al inicial, porque el aumento y el descuento son del mismo porcentaje.",
+            "Un 9 % menor que el inicial, porque el descuento se aplica sobre una base mayor.",
+            "Un 9 % mayor que el inicial, porque el aumento se aplica sobre una base menor.",
+            "Un 30 % menor que el inicial, porque el descuento anula por completo el aumento."],k:1},
+
+"AL-05":{o:["[2 ; 4)","[4 ; 6)","[6 ; 8)","[8 ; 10)"],k:1,
+  tr:"El intervalo [2 ; 4) resulta de acumular mal y detenerse en la segunda clase. El intervalo [6 ; 8) aparece si se busca la posición 60 dentro de las frecuencias sin acumular. La mediana exige acumular hasta superar la mitad de los datos."},
+
+"AL-07":{o:["El estudio B, porque una muestra doce veces mayor reduce el error de la estimación.",
+            "El estudio A, porque la selección aleatoria representa a la población y en B hay autoselección.",
+            "El estudio B, porque la participación voluntaria recoge opiniones más sinceras.",
+            "El estudio A, porque toda encuesta presencial es más confiable que una publicada en un portal."],k:1,
+  tr:"La creencia de que más respuestas siempre significa más confiabilidad es la más extendida sobre encuestas, y es la que el ítem busca desmontar: un tamaño grande solo hace más precisa la estimación de un valor sesgado. La alternativa del medio presencial cambia el criterio de validez por uno de formato."},
+
+"GE-04":{o:["Es correcto, porque la razón entre sombras y alturas se mantiene igual a la misma hora.",
+            "No es correcto; en el paso 1 debe dividirse 1,6 entre 2 y luego multiplicar 15 por 0,8.",
+            "No es correcto; en el paso 2 debe dividirse 15 entre 1,25 en lugar de multiplicarlo.",
+            "No es correcto; al resultado del paso 2 debe restarse la altura de la persona."],k:1},
+
+"VA-05":{o:["0 m","15 m","25 m","45 m"],k:0,
+  tr:"El valor 25 m repite la altura del segundo 5 sin advertir que el descenso continúa. El valor 45 m es la altura máxima, que ocurre en el segundo 3. El valor 15 m interpola linealmente, ignorando que el modelo es cuadrático."},
+
+"AL-09":{o:["Es válida, porque la asociación es fuerte y proviene de una muestra de 300 municipios.",
+            "Es válida, porque una asociación positiva indica que la primera variable modifica la segunda.",
+            "No es válida, porque el presupuesto del municipio puede explicar a la vez ambas variables.",
+            "No es válida, porque con 300 municipios la muestra resulta insuficiente para concluir."],k:2},
+
+"AL-11":{o:["El promedio, porque considera el salario de todos los empleados sin excluir ninguno.",
+            "La mediana, de 1,2 millones, porque un solo salario muy alto desplaza el promedio.",
+            "El promedio, porque la mediana ignora la mitad de los datos y por eso pierde información.",
+            "La moda, de 20 millones, porque es el salario de mayor valor entre los registrados."],k:1},
+
+"GE-07":{o:["Sí, y corresponde a un polígono regular de cinco lados con ángulos de 100°.",
+            "Sí, y corresponde a un polígono regular de nueve lados con ángulos de 100°.",
+            "No, porque el ángulo interior de un polígono regular nunca baja de 108°.",
+            "No, porque de esa condición resulta un polígono de 4,5 lados, valor imposible."],k:3},
+
+"AL-12":{o:["En 2022, con 360 unidades.","En 2023, con 364 unidades.","En 2024, con 400 unidades.","En 2023, con 520 unidades."],k:2,
+  tr:"La opción de 520 unidades aplica el 52 % de 2023 sobre el total de 2024: mezcla el porcentaje de un año con la base de otro. Elegir 2023 por tener el mayor porcentaje es el error central del ítem, porque compara proporciones calculadas sobre totales distintos."},
+
+"VA-10":{o:["En la hora 2","En la hora 3","En la hora 4","En la hora 5"],k:2,
+  tr:"La hora 3 confunde alcanzar con superar: allí las dos poblaciones valen 40 mil. La hora 5 supone que el cruce ocurre después, sin verificar que en la hora 4 la población g ya duplica a f."}
+
+};
+/* ===================== MOTOR ===================== */
+Object.keys(PARCHES).forEach(id=>{
+  const it=BANCO_AVANZADO.find(p=>p.id===id);
+  if(it) Object.assign(it, PARCHES[id]);
+});
+
+const NIVELES={
+  basico:{nombre:"Básico", banco:BANCO_BASICO, cuota:{I:8,F:8,A:4}, minutos:35,
+    lema:"Un paso de procedimiento. Lectura directa de tablas y gráficas."},
+  intermedio:{nombre:"Intermedio", banco:BANCO_INTERMEDIO, cuota:{I:6,F:8,A:6}, minutos:50,
+    lema:"Dos pasos encadenados. Aparece la evaluación de procedimientos."},
+  avanzado:{nombre:"Avanzado", banco:BANCO_AVANZADO, cuota:{I:7,F:10,A:8}, minutos:70,
+    lema:"Tres o más pasos. Argumentación y validación de afirmaciones."}
+};
+const NOMBRE={I:"Interpretación y representación",F:"Formulación y ejecución",A:"Argumentación"};
+const LETRA=["A","B","C","D"];
+
+let estado={}, seleccion=[], intento=0, seg=0, id=null, nivelActual="basico", inicio=null;
+
+/* ---- Progreso y bloqueo de niveles (vive solo mientras dura la sesión:
+   este archivo no tiene servidor, así que si se cierra el navegador el
+   progreso no se conserva; eso queda pendiente de la pieza de registro). ---- */
+const ORDEN=["basico","intermedio","avanzado"];
+const UMBRAL=80;
+let mejor={basico:0,intermedio:0,avanzado:0};
+let desbloqueado={basico:true,intermedio:false,avanzado:false};
+
+function refrescarBloqueos(){
+  document.getElementById('optIntermedio').disabled=!desbloqueado.intermedio;
+  document.getElementById('optAvanzado').disabled=!desbloqueado.avanzado;
+  document.getElementById('optIntermedio').textContent=desbloqueado.intermedio
+    ? 'Intermedio' : '🔒 Intermedio — supere Básico con '+UMBRAL+' %';
+  document.getElementById('optAvanzado').textContent=desbloqueado.avanzado
+    ? 'Avanzado' : '🔒 Avanzado — supere Intermedio con '+UMBRAL+' %';
+  ['basico','intermedio','avanzado'].forEach(n=>{
+    const p=document.getElementById('peld-'+n), e=p.querySelector('.estado');
+    if(desbloqueado[n]){
+      p.classList.remove('bloqueado');
+      e.textContent = n===nivelActual ? 'En curso' : (mejor[n]>=UMBRAL ? 'Superado · '+mejor[n]+' %' : 'Disponible');
+    } else {
+      p.classList.add('bloqueado'); e.textContent='🔒 Bloqueado';
+    }
+  });
+}
+
+function barajar(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function elegir(){
+  const N=NIVELES[nivelActual], out=[];
+  Object.keys(N.cuota).forEach(c=>{
+    const pool=barajar(N.banco.filter(p=>p.c===c));
+    out.push(...pool.slice(0,Math.min(N.cuota[c],pool.length)));
+  });
+  const meta=Object.values(N.cuota).reduce((a,b)=>a+b,0);
+  if(out.length<meta){
+    const resto=barajar(N.banco.filter(p=>!out.includes(p)));
+    out.push(...resto.slice(0,meta-out.length));
+  }
+  return barajar(out);
+}
+
+function armar(){
+  const N=NIVELES[nivelActual];
+  intento++; estado={}; seleccion=elegir(); inicio=new Date();
+  document.getElementById('nIntento').textContent=intento;
+  document.getElementById('nNivel').textContent=N.nombre;
+  document.getElementById('lemaNivel').textContent=N.lema;
+  document.getElementById('cTotal').textContent=seleccion.length;
+  document.getElementById('rTot').textContent=seleccion.length;
+  document.getElementById('cResueltas').textContent=0;
+  document.getElementById('cAciertos').textContent=0;
+  document.getElementById('barra').style.width='0%';
+  document.getElementById('resultados').classList.remove('ver');
+  document.getElementById('cajaDesbloqueo').classList.remove('ver');
+  refrescarBloqueos();
+  if(id){clearInterval(id);id=null;}
+  document.getElementById('btnReloj').textContent='Iniciar tiempo';
+  seg=N.minutos*60;
+  document.getElementById('reloj').textContent=String(N.minutos).padStart(2,'0')+':00';
+
+  const cont=document.getElementById('items');
+  cont.innerHTML='';
+
+  seleccion.forEach((p,idx)=>{
+    const ops=barajar(p.o.map((txt,i)=>({txt:txt,ok:i===p.k})));
+    const kNuevo=ops.findIndex(o=>o.ok);
+    p._clave=LETRA[kNuevo];
+
+    const art=document.createElement('article');
+    art.className='item'; art.dataset.c=p.c;
+    art.innerHTML=
+     '<div class="riel"><div class="num">'+String(idx+1).padStart(2,'0')+'</div><div class="cinta">'+NOMBRE[p.c]+'</div></div>'+
+     '<div class="cuerpo">'+
+       '<div class="meta"><span class="tema">'+p.tema+'</span><span class="nivel n'+p.nv+'">Nivel '+p.nv+'</span><span class="codit">'+p.id+'</span></div>'+
+       '<div class="enunciado">'+p.e+'</div>'+
+       (p.f?'<div class="fig">'+p.f+(p.pie?'<div class="pie">'+p.pie+'</div>':'')+'</div>':'')+
+       '<div class="enunciado">'+p.q+'</div>'+
+       '<div class="opciones">'+ops.map((o,i)=>'<button class="op" data-i="'+i+'"><span class="burbuja">'+LETRA[i]+'</span><span>'+o.txt+'</span></button>').join('')+'</div>'+
+       '<div class="acciones"><button class="btn-v" disabled>Verificar</button></div>'+
+       '<div class="exp"><div class="clave">CLAVE: '+LETRA[kNuevo]+'</div><h4>Procedimiento correcto</h4><div>'+p.x+'</div>'+
+         (p.tr?'<div class="trampa"><b>Por qué fallan los distractores.</b> '+p.tr+'</div>':'')+'</div>'+
+     '</div>';
+    cont.appendChild(art);
+
+    const bts=[...art.querySelectorAll('.op')];
+    const btn=art.querySelector('.btn-v');
+    const exp=art.querySelector('.exp');
+    bts.forEach(b=>b.addEventListener('click',()=>{
+      if(estado[idx]&&estado[idx].hecho)return;
+      bts.forEach(x=>x.classList.remove('sel'));
+      b.classList.add('sel');
+      estado[idx]={sel:+b.dataset.i,hecho:false,c:p.c,id:p.id,clave:LETRA[kNuevo]};
+      btn.disabled=false;
+    }));
+    btn.addEventListener('click',()=>{
+      const e=estado[idx]; if(!e||e.hecho)return;
+      e.hecho=true; e.ok=(e.sel===kNuevo); e.marcada=LETRA[e.sel];
+      bts.forEach((x,i)=>{
+        x.classList.add('bloq');
+        if(i===kNuevo)x.classList.add('ok');
+        else if(i===e.sel)x.classList.add('mal');
+        x.classList.remove('sel');
+      });
+      exp.classList.add('ver');
+      btn.disabled=true; btn.textContent=e.ok?'Correcta':'Revise el análisis';
+      actualizar();
+    });
+  });
+  window.scrollTo({top:cont.offsetTop-120,behavior:'smooth'});
+}
+
+function actualizar(){
+  const hechas=Object.values(estado).filter(e=>e.hecho);
+  const ok=hechas.filter(e=>e.ok).length;
+  document.getElementById('cResueltas').textContent=hechas.length;
+  document.getElementById('cAciertos').textContent=ok;
+  document.getElementById('barra').style.width=(hechas.length/seleccion.length*100)+'%';
+  if(hechas.length===seleccion.length)cerrar();
+}
+
+document.getElementById('btnReloj').addEventListener('click',function(){
+  if(id){clearInterval(id);id=null;this.textContent='Reanudar';return;}
+  this.textContent='Pausar';
+  id=setInterval(()=>{
+    seg--; if(seg<=0){clearInterval(id);id=null;seg=0;cerrar();}
+    document.getElementById('reloj').textContent=String(Math.floor(seg/60)).padStart(2,'0')+':'+String(seg%60).padStart(2,'0');
+  },1000);
+});
+document.getElementById('btnNuevo').addEventListener('click',armar);
+document.getElementById('selNivel').addEventListener('change',function(){
+  const destino=this.value;
+  if(!desbloqueado[destino]){
+    this.value=nivelActual;
+    const aviso=document.getElementById('avisoBloqueo');
+    const anterior=ORDEN[ORDEN.indexOf(destino)-1];
+    const NOM={basico:'Básico',intermedio:'Intermedio',avanzado:'Avanzado'};
+    aviso.textContent='El nivel '+NOM[destino]+' está bloqueado. Debe alcanzar al menos '+UMBRAL+' % de aciertos en '+NOM[anterior]+' para habilitarlo.';
+    aviso.classList.add('ver');
+    setTimeout(()=>aviso.classList.remove('ver'),5000);
+    return;
+  }
+  nivelActual=destino; armar();
+});
+document.getElementById('btnCerrar').addEventListener('click',cerrar);
+
+function cerrar(){
+  const tot={I:[0,0],F:[0,0],A:[0,0]}, claves={A:0,B:0,C:0,D:0};
+  seleccion.forEach((p,i)=>{
+    tot[p.c][1]++;
+    const e=estado[i];
+    claves[p._clave]=(claves[p._clave]||0)+1;
+    if(e&&e.hecho&&e.ok)tot[p.c][0]++;
+  });
+  const pts=tot.I[0]+tot.F[0]+tot.A[0];
+  document.getElementById('rPunt').textContent=pts;
+  document.getElementById('rComp').innerHTML=Object.keys(tot).map(k=>{
+    const [a,b]=tot[k], pc=b?Math.round(a/b*100):0;
+    return '<div class="card"><h3>'+NOMBRE[k]+'</h3><div class="medidor"><i style="width:'+pc+'%"></i></div><small>'+a+' de '+b+' · '+pc+' %</small></div>';
+  }).join('');
+  const pc=Math.round(pts/seleccion.length*100);
+  const N=NIVELES[nivelActual];
+  mejor[nivelActual]=Math.max(mejor[nivelActual],pc);
+
+  const idx=ORDEN.indexOf(nivelActual);
+  const siguiente=ORDEN[idx+1];
+  let recienDesbloqueado=false;
+  if(siguiente && pc>=UMBRAL && !desbloqueado[siguiente]){
+    desbloqueado[siguiente]=true; recienDesbloqueado=true;
+  }
+  refrescarBloqueos();
+
+  let d;
+  if(pc>=UMBRAL) d = nivelActual==='avanzado'
+      ? 'Dominio del nivel avanzado. La ruta siguiente es el entrenamiento cronometrado desde el primer minuto, no más contenido.'
+      : 'Dominio del nivel '+N.nombre.toLowerCase()+' alcanzado.';
+  else if(pc>=60) d='Nivel '+N.nombre.toLowerCase()+' en consolidación. Repita el simulacro: la selección de preguntas cambia y podrá verificar si el avance es real o dependía de los ítems que le tocaron. Necesita '+UMBRAL+' % para desbloquear el siguiente nivel.';
+  else if(pc>=40) d='Se recomienda permanecer en el nivel '+N.nombre.toLowerCase()+' y revisar el componente con el porcentaje más bajo del tablero antes de repetir.';
+  else d= nivelActual==='basico'
+      ? 'Conviene trabajar los ítems en bloques de cinco, identificando qué se pregunta antes de operar, y revisar con el docente los temas de mayor dificultad.'
+      : 'Conviene retroceder y consolidar el nivel anterior antes de insistir en este.';
+  document.getElementById('rTexto').innerHTML=d+
+    '<br><br><button class="btn" onclick="window.print()" style="color:#fff">Imprimir o guardar en PDF</button>'+
+    ' <button class="btn" onclick="exportar()" style="color:#fff">Descargar respuestas (CSV)</button>';
+
+  const caja=document.getElementById('cajaDesbloqueo');
+  if(recienDesbloqueado){
+    const NOM={basico:'Básico',intermedio:'Intermedio',avanzado:'Avanzado'};
+    caja.innerHTML='<b>Nivel '+NOM[siguiente]+' desbloqueado.</b> Superó '+NOM[nivelActual]+' con '+pc+' % de aciertos.'+
+      '<br><button class="btn-p" id="btnContinuar">Continuar a '+NOM[siguiente]+'</button>';
+    caja.classList.add('ver');
+    document.getElementById('btnContinuar').addEventListener('click',()=>{
+      nivelActual=siguiente; document.getElementById('selNivel').value=siguiente; armar();
+    });
+  } else {
+    caja.classList.remove('ver');
+  }
+
+  document.getElementById('rClaves').textContent=
+    'Distribución de claves en este intento — A: '+claves.A+' · B: '+claves.B+' · C: '+claves.C+' · D: '+claves.D+
+    '. Cambia en cada simulacro por el barajado de opciones.';
+  const r=document.getElementById('resultados'); r.classList.add('ver'); r.scrollIntoView({behavior:'smooth'});
+}
+
+/* Exporta la matriz de respuestas de este intento, insumo para el análisis
+   psicométrico posterior (dificultad, discriminación y análisis de distractores). */
+function exportar(){
+  const est=(document.getElementById('idEstudiante').value||'sin_identificar').replace(/[;,\n]/g,' ');
+  const filas=[['estudiante','nivel','intento','fecha_inicio','orden','id_item','competencia','nivel_item','clave','marcada','acierto']];
+  seleccion.forEach((p,i)=>{
+    const e=estado[i]||{};
+    filas.push([est,NIVELES[nivelActual].nombre,intento,inicio.toISOString(),i+1,p.id,p.c,p.nv,p._clave,e.marcada||'',e.hecho?(e.ok?1:0):'']);
+  });
+  const csv=filas.map(f=>f.join(';')).join('\n');
+  const a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,\uFEFF'+encodeURIComponent(csv);
+  a.download='respuestas_'+est+'_'+NIVELES[nivelActual].nombre.toLowerCase()+'_intento'+intento+'.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+armar();
+</script>
